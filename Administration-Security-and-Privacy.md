@@ -59,9 +59,10 @@ Az adminisztrátor megtekintheti és kezelheti a foglalási kérelmeket.
 #### Elfogadási feltételek
 
 - A foglalások listázhatók.
+- Szűrés nélkül a lista minden, az adminisztrátor számára elérhető panzió foglalását mutatja.
 - A foglalások panzió és állapot szerint szűrhetők.
 - A foglalás részletes adatai megnyithatók.
-- Az adminisztrátor állapotot módosíthat.
+- Az adminisztrátor állapotot módosíthat, és az értesítő e-mailből érkező védett hivatkozásról közvetlenül megnyithatja az adott foglalást.
 - Az adminisztrátor belső megjegyzést adhat hozzá.
 - A belső megjegyzést a vendég nem látja.
 

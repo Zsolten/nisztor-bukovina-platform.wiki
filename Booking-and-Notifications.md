@@ -151,7 +151,8 @@ A vendég a kezelési linken keresztül lemondhatja saját foglalási kérését
 #### Elfogadási feltételek
 
 - Lemondás előtt a rendszer külön megerősítést kér.
-- RECEIVED, UNDER_REVIEW és CONFIRMED állapotú kérés lemondható.
+- RECEIVED vagy UNDER_REVIEW állapotú kérés mondható le a kezelési linken.
+- CONFIRMED állapotú kérésnél a kezelési oldal nem kínál önkiszolgáló lemondást, hanem megjeleníti a kiválasztott panzió közvetlen kapcsolattartási adatait.
 - Sikeres lemondás után az állapot CANCELLED.
 - A lemondás időpontja és kezdeményezője naplózásra kerül.
 - A vendég és az adminisztrátor értesítő e-mailt kap.
@@ -203,27 +204,51 @@ Ez a követelmény az MVP-ben nem igényel felhasználói felületet vagy fizet�
 
 Prioritás: P0
 
-A foglalási kérelem sikeres mentése után a rendszer visszaigazoló e-mailt küld a látogatónak. Az e-mail értesítés, nem e-mail-cím-ellenőrzés.
+A foglalási kérelem sikeres mentése után a rendszer a vendég preferált nyelvén visszaigazoló e-mailt küld a látogatónak. Az e-mail értesítés, nem e-mail-cím-ellenőrzés. A levél elkülönített, hitelesített rendszerfeladóról érkezik; a vendég válaszai a kiválasztott panzió nyilvános kapcsolati címére kerülnek.
 
 #### Elfogadási feltételek
 
 - A foglalási kérés kezdeti állapota RECEIVED.
+- Az e-mail egyértelműen jelzi, hogy a kérés még nem visszaigazolt foglalás.
 - Az e-mail tartalmazza a foglalási hivatkozási számot és a foglalási kérés összefoglalóját.
 - Az e-mail biztonságos kezelési linket tartalmaz a módosításhoz és lemondáshoz.
+- A levél feladója nem a panzió napi használatú kapcsolati postafiókja, hanem konfigurált tranzakciós rendszerfeladó.
+- A `Reply-To` cím a kiválasztott panzió nyilvános kapcsolati e-mail-címe.
 - Lejárt vagy visszavont kezelési token nem használható.
 - A kézbesítési hiba nem törli és nem módosítja a foglalási kérés üzleti állapotát.
 - A token teljes értéke nem kerül alkalmazáslogba.
 
 <a name="fr-email-002"></a>
-### FR-EMAIL-002 – Adminértesítés
+### FR-EMAIL-002 – Panziónkénti adminértesítés és e-mailes kezelési belépési pont
 
-Prioritás: P1
+Prioritás: P0
 
-Az adminisztrátor minden sikeresen beérkezett foglalási kérésről értesítést kap.
+Minden sikeresen beérkezett foglalási kérésről a kiválasztott panzióhoz beállított értesítési címzettek kapnak e-mailt. Az értesítő e-mail az adminisztráció e-mailes belépési pontja: a kezelő ebből megnyithatja a megfelelő foglalást és elindíthatja a szükséges műveletet a védett adminfelületen.
 
 #### Elfogadási feltételek
 
 - A RECEIVED állapotú kérés adminértesítést generál.
-- Az értesítés tartalmazza a foglalási hivatkozási számot és az admin részletező oldalának hivatkozását.
+- Minden panzióhoz külön egy vagy több foglalási értesítési e-mail-cím állítható be.
+- Ugyanaz az értesítési e-mail-cím mindkét panziónál megadható; a rendszer erre nem alkalmaz egyediségi korlátozást.
+- A foglalási értesítési e-mail-cím elkülönül a panzió nyilvánosan megjelenő kapcsolati e-mail-címétől.
+- Az értesítés tartalmazza a foglalási hivatkozási számot, a panzió nevét, a tartózkodás időszakát, a vendégek számát és az admin részletező oldalának hivatkozását.
+- Az értesítésből indítható elfogadás, elutasítás, módosítási ajánlat és vendégüzenet írása, de egyetlen e-mailes hivatkozás sem módosíthat foglalási állapotot HTTP GET kérésre.
+- A hivatkozások védett adminfelületre vezetnek. Bejelentkezés után az adminisztrátor a megfelelő foglaláshoz és a megkezdett művelethez tér vissza.
 - Vendégoldali módosítás vagy lemondás esetén az adminisztrátor új értesítést kap.
 - Sikertelen e-mail-küldés nem törli a foglalási kérelmet.
+
+<a name="fr-email-003"></a>
+### FR-EMAIL-003 – Vendégértesítések és adminisztrátori üzenetek
+
+Prioritás: P1
+
+Az adminisztrátor a foglalás adatlapjáról személyes üzenetet küldhet a vendégnek, illetve a rendszer értesíti a vendéget minden, számára releváns adminisztrátori döntésről.
+
+#### Elfogadási feltételek
+
+- CONFIRMED vagy REJECTED állapotváltozáskor a vendég a preferált nyelvén értesítést kap.
+- Módosítási ajánlat és szabad szöveges vendégüzenet az adminfelületről indítható, és a foglalási hivatkozási számot tartalmazza.
+- Az elküldött automatikus és adminisztrátori üzenetek, kézbesítési állapotuk, valamint a sikertelen küldési próbálkozások megjelennek a foglalás adminisztrátori előzményeiben.
+- Az adminisztrátori belső megjegyzések sem e-mailben, sem a vendégnek látható előzményekben nem jelennek meg.
+- Az e-mail-küldési hiba nem vonja vissza a már sikeresen rögzített foglalási állapotváltozást vagy adminisztrátori üzenetet.
+- Az MVP-ben a vendég e-mailes válasza a kiválasztott panzió kapcsolati postafiókjába érkezik; a bejövő levelek automatikus feldolgozása vagy admin-előzménybe importálása nem része ennek a követelménynek.
