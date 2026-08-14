@@ -31,9 +31,9 @@ Minden adminisztrátor módosíthatja:
 | Panziótörténetek |
 | Képek és galériák |
 | Szobatípusok |
-| Árpolitikák |
+| Aktuális árak |
 | Szolgáltatások |
-| Szezonális szolgáltatásárak |
+| Szolgáltatások díjmentes vagy fizetős besorolása |
 | Foglalási kérelmek |
 | Csillagtúrák |
 | Programpontok |

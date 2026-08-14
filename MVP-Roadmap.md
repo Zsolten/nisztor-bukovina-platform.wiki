@@ -19,7 +19,7 @@ Az első működő verzió csak akkor tekinthető elkészültnek, ha megvalósul
 - 20 fős csoportos limit;
 - helyszíni fizetés tájékoztatása;
 - panziószolgáltatások;
-- dézsa szezonális árazása;
+- fizetős szolgáltatások egyértelmű jelölése konkrét ár megjelenítése nélkül;
 - reggeli és vacsora megjelenítése;
 - ingyenes játékok;
 - önálló csillagtúra-katalógus;
@@ -84,7 +84,7 @@ Az MVP akkor tekinthető adminisztrálhatónak, ha egy hitelesített adminisztr�
 - kezelni tudja a szobatípusokat;
 - kezelni tudja az árakat és adókulcsokat;
 - kezelni tudja a szolgáltatásokat;
-- kezelni tudja a szezonális szolgáltatásárakat;
+- kezelni tudja a szolgáltatások díjmentes vagy fizetős besorolását;
 - meg tudja tekinteni és kezelni tudja a foglalási kérelmeket;
 - kezelni tudja a csillagtúrákat;
 - kezelni tudja a programpontokat;

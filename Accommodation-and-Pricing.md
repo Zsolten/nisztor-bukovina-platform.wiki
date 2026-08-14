@@ -187,7 +187,8 @@ Az árlista tartalmazza:
 - Az árlista elérhető a foglalási oldal megnyitása előtt.
 - Az árak panziónként eltérhetnek.
 - A megjelenített árak pénzneme egyértelműen látható.
-- Az adminisztrátor érvényességi időszakot rendelhet az árakhoz.
+- Az adminisztrátor az adott panzió aktuális árait egyetlen Árkezelés felületen módosíthatja.
+- Az MVP-ben az árakhoz nem tartozik ütemezett vagy szezonális érvényességi időszak.
 
 <a name="fr-price-003"></a>
 ### FR-PRICE-003 – Egyágyas szoba felára
@@ -283,9 +284,6 @@ Minden szolgáltatás az alábbi adatokat tartalmazhatja:
 | Részletes leírás |
 | Kép vagy ikon |
 | Díjmentes vagy fizetős állapot |
-| Ár |
-| Áregység |
-| Szezonális feltétel |
 | Aktív állapot |
 
 #### Elfogadási feltételek
@@ -294,25 +292,22 @@ Minden szolgáltatás az alábbi adatokat tartalmazhatja:
 - A szolgáltatás egy adott panzióhoz rendelhető.
 - A szolgáltatás inaktívvá tehető.
 - A publikus oldalon csak aktív szolgáltatások jelennek meg.
-- A fizetős szolgáltatás ára megjeleníthető.
+- A fizetős szolgáltatás lokalizált „Fizetős” jelöléssel jelenik meg, konkrét ár nélkül.
+- A szolgáltatáskatalógusban nem kezelhető ár, áregység vagy szezonális árszabály.
 
 <a name="fr-service-002"></a>
-### FR-SERVICE-002 – Dézsa szezonális árazása
+### FR-SERVICE-002 – Fizetős szolgáltatások jelölése
 
 Prioritás: P0
 
-A dézsa nyáron ingyenes, télen fizetős szolgáltatás.
-
-A rendszernek támogatnia kell a szezonfüggő árazást.
+A szolgáltatások panziónként díjmentes vagy fizetős besorolást kaphatnak. A konkrét szolgáltatási árakról a vendég közvetlenül érdeklődik.
 
 #### Elfogadási feltételek
 
-- A nyári időszak kezdete és vége adminisztrálható.
-- A téli időszak kezdete és vége adminisztrálható.
-- A nyári szezonban a szolgáltatás ingyenesként jelenik meg.
-- A téli szezonban a szolgáltatás ára megjelenik.
-- A látogató a szezonális feltételeket előre megtekintheti.
-- Az adminisztrátor megadhatja, hogy a díj alkalmankénti, személyenkénti vagy csoportos.
+- Ugyanaz a szolgáltatás a két panziónál eltérő díjmentes vagy fizetős besorolást kaphat.
+- Az aktív fizetős szolgáltatás a publikus oldalon lokalizált jelöléssel jelenik meg.
+- A publikus szolgáltatáslista nem jelenít meg konkrét szolgáltatási árat.
+- A szolgáltatáskatalógus nem tartalmaz időszakot, szezonális szabályt vagy áregységet.
 
 <a name="fr-service-003"></a>
 ### FR-SERVICE-003 – Étkezési szolgáltatások
@@ -335,6 +330,7 @@ Mindkét szolgáltatásnál kezelhető:
 
 - A reggeli és vacsora külön szolgáltatásként jelenhet meg.
 - Az árak panziónként eltérhetnek.
+- A reggeli és vacsora aktuális árai kizárólag az adott panzió központi Árkezelés felületén módosíthatók.
 - A szolgáltatás jelezheti, hogy előzetes egyeztetés szükséges.
 - Az étkezési szolgáltatás nem kerül automatikusan a szállásdíjhoz.
 
