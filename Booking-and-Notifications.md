@@ -96,17 +96,17 @@ A foglalási kérelem a következő állapotokat használja. Az e-mail kézbesí
 
 Prioritás: P0
 
-A normál online foglalási folyamat kizárólag 20 fő alatti foglalásokhoz használható.
+A normál online foglalási folyamat legfeljebb 30 fős foglalásokhoz használható.
 
-A 20 főbe minden életkori kategória beleszámít.
+A 30 főbe minden életkori kategória beleszámít.
 
 #### Elfogadási feltételek
 
-- 19 fő esetén a foglalási folyamat folytatható.
-- 20 vagy több fő esetén a foglalás nem küldhető el.
+- 30 fő esetén a foglalási folyamat folytatható.
+- 31 vagy több fő esetén a foglalás nem küldhető el.
 - A rendszer megjeleníti a telefonos kapcsolatfelvételi lehetőséget.
 - A látogató egyértelmű csoportos foglalási tájékoztatást kap.
-- A backend is visszautasítja a 20 vagy több főre küldött normál foglalást.
+- A backend is visszautasítja a 31 vagy több főre küldött normál foglalást.
 
 <a name="fr-book-007"></a>
 ### FR-BOOK-007 – Vendégoldali kezelési link
@@ -135,7 +135,7 @@ A vendég a kezelési linken keresztül módosíthatja a még el nem fogadott fo
 
 - Csak RECEIVED vagy UNDER_REVIEW állapotú kérés módosítható.
 - A módosított dátumok, vendéglétszám, panzió, szobatípus és kapcsolattartási adatok ismételten validálásra kerülnek.
-- A 20 fős korlátozás módosításkor is érvényes.
+- A 30 fős korlátozás módosításkor is érvényes.
 - Az árkalkuláció a módosított adatok alapján újraszámolódik.
 - A módosított kérés állapota RECEIVED lesz.
 - A módosítás időpontja naplózásra kerül, és a vendég valamint az adminisztrátor értesítő e-mailt kap.

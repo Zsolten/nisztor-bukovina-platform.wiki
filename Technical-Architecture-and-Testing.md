@@ -73,7 +73,7 @@ Automatikus teszt szükséges legalább az alábbi esetekhez:
 | 1%-os idegenforgalmi adó |
 | Férőhely-számítás |
 | Éjszakák számítása |
-| 20 fős online limit |
+| 30 fős online limit |
 | Hibás dátumtartomány |
 | Foglalási állapotváltások |
 | Kezelési token jogosultsága és lejárata |

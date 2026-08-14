@@ -16,7 +16,7 @@ Az első működő verzió csak akkor tekinthető elkészültnek, ha megvalósul
 - foglalási kérelem;
 - e-mailes visszaigazolás és kezelési link;
 - foglalási kérés módosítása és lemondása;
-- 20 fős csoportos limit;
+- 30 fős csoportos limit;
 - helyszíni fizetés tájékoztatása;
 - panziószolgáltatások;
 - fizetős szolgáltatások egyértelmű jelölése konkrét ár megjelenítése nélkül;
