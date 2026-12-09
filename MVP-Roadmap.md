@@ -1,92 +1,37 @@
-# MVP prioritások és roadmap
+# MVP priorities and roadmap
 
-## 19. MVP-prioritások
+## 19. Release priorities
 
-### P0 – Kötelező első verzió
+### P0 — Required for the first release
 
-Az első működő verzió csak akkor tekinthető elkészültnek, ha megvalósul:
+| Area | Required capabilities |
+| --- | --- |
+| Guesthouses | Complete profiles for both properties and guesthouse selection during booking |
+| Rooms and pricing | Room types, capacity checks, age-based rates, included 11% tax, 1% tourist tax and an itemised price breakdown |
+| Booking | Submit a request, receive an acknowledgement and management link, amend or cancel an eligible request, enforce the 30-person online limit and explain payment at the property |
+| Services | List guesthouse services, label paid services without quoting a price, and show breakfast, dinner and free games |
+| Tourism | Independent day-trip catalogue, itinerary timeline, detailed descriptions of stops, activity tags and favourites stored in `localStorage` |
+| Administration and infrastructure | Administrator sign-in and content management, PostgreSQL, backend validation and rate limiting |
 
-- két panzió teljes bemutatása;
-- panzió kiválasztása foglaláskor;
-- szobatípusok és férőhely-ellenőrzés;
-- életkor szerinti árazás;
-- 11%-os árban foglalt adó;
-- 1%-os idegenforgalmi adó;
-- részletes árlebontás;
-- foglalási kérelem;
-- e-mailes visszaigazolás és kezelési link;
-- foglalási kérés módosítása és lemondása;
-- 30 fős csoportos limit;
-- helyszíni fizetés tájékoztatása;
-- panziószolgáltatások;
-- fizetős szolgáltatások egyértelmű jelölése konkrét ár megjelenítése nélkül;
-- reggeli és vacsora megjelenítése;
-- ingyenes játékok;
-- önálló csillagtúra-katalógus;
-- túra-idővonal;
-- programpontok részletes leírása;
-- tevékenységcímkék;
-- kedvenc túrák localStorage használatával;
-- adminisztrátori bejelentkezés;
-- adminisztrátori tartalomkezelés;
-- PostgreSQL-adatbázis;
-- backend-validáció;
-- rate limit.
+### P1 — Next development stage
 
-### P1 – Következő fejlesztési szint
+CAPTCHA or Turnstile, image uploads, an admin dashboard, tour filtering by tag, clearing all favourites and a detailed automated test suite.
 
-- CAPTCHA vagy Turnstile;
-- képfeltöltés;
-- admin dashboard;
-- túrák címke szerinti szűrése;
-- kedvenclista teljes törlése;
-- részletes automatikus tesztcsomag.
+### P2 — Later development
 
-### P2 – Későbbi fejlesztés
+Full support for alternative itinerary stops, automatic route recalculation, online payments and deposits, user accounts, server-side favourites sync, AI tour recommendations, management and automatic allocation of individual rooms, fine-grained administrator permissions and RabbitMQ integration.
 
-- alternatív programpontok teljes működése;
-- automatikus útvonal-újraszámítás;
-- online fizetés;
-- előlegfizetés;
-- felhasználói fiókok;
-- kedvencek szerveroldali szinkronizálása;
-- AI-alapú túraajánlás;
-- konkrét fizikai szobák kezelése;
-- automatikus szobakiosztás;
-- részletes adminjogosultságok;
-- RabbitMQ-integráció.
+## 20. MVP completion criteria
 
-## 20. MVP végállapot
+### Visitor experience
 
-Az MVP akkor tekinthető működőképesnek, ha a látogató:
+- Browse both properties, read their histories and services, and see room types and prices.
+- Select a guesthouse, dates of stay, guests by age category and the required room types.
+- Receive an itemised estimate showing the 11% tax and the 1% tourist tax.
+- Submit a booking request and receive an acknowledgement email and booking reference.
+- Use the management link to amend or cancel an eligible request and see how to pay at the property.
+- Browse day trips, read detailed stop descriptions and mark tours as favourites. Favourites remain available after a reload or browser restart.
 
-- meg tudja tekinteni a két panziót;
-- el tudja olvasni azok történetét és szolgáltatásait;
-- meg tudja tekinteni a szobatípusokat és árakat;
-- ki tudja választani a kívánt panziót;
-- meg tudja adni a foglalási időszakot;
-- meg tudja adni a vendégek életkori kategóriáit;
-- ki tudja választani a szükséges szobatípusokat;
-- megkapja a részletes árkalkulációt;
-- látja a 11%-os adót és az 1%-os idegenforgalmi adót;
-- foglalási kérelmet tud küldeni;
-- visszaigazoló e-mailt és foglalási hivatkozási számot kap;
-- a kezelési linken keresztül módosíthatja vagy lemondhatja a még kezelhető foglalási kérését;
-- tájékoztatást kap a helyszíni fizetésről;
-- meg tudja tekinteni a csillagtúrákat;
-- el tudja olvasni a programpontok részletes leírásait;
-- kedvencnek tud jelölni túrákat;
-- a kedvenceket oldalfrissítés és böngésző-újraindítás után is megtalálja.
+### Administrator experience
 
-Az MVP akkor tekinthető adminisztrálhatónak, ha egy hitelesített adminisztrátor:
-
-- módosítani tudja mindkét panzió tartalmait;
-- kezelni tudja a szobatípusokat;
-- kezelni tudja az árakat és adókulcsokat;
-- kezelni tudja a szolgáltatásokat;
-- kezelni tudja a szolgáltatások díjmentes vagy fizetős besorolását;
-- meg tudja tekinteni és kezelni tudja a foglalási kérelmeket;
-- kezelni tudja a csillagtúrákat;
-- kezelni tudja a programpontokat;
-- kezelni tudja a tevékenységeket és címkéket;
-- kezelni tudja a többnyelvű tartalmakat.
+An authenticated administrator can edit both guesthouse profiles, manage room types, prices and tax rates, maintain services and their free or paid classification, and review and manage booking requests. Administrators can also manage day trips, itinerary stops, activities, tags and multilingual content.
