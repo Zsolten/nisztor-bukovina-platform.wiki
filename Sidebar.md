@@ -1,19 +1,19 @@
-### Termék
+### Product
 
-- [Kezdőlap](Home)
+- [Home](Home)
 - [Vision](Vision)
-- [Célok és hatókör](Goals-and-Scope)
+- [Goals and scope](Goals-and-Scope)
 
-### Követelmények
+### Requirements
 
-- [Rendszerhatókör és szerepkörök](System-Scope-and-Actors)
-- [Panziók és árazás](Accommodation-and-Pricing)
-- [Foglalás és értesítések](Booking-and-Notifications)
-- [Turisztikai tartalom](Tourism-and-Star-Tours)
-- [Adminisztráció, biztonság, adatvédelem](Administration-Security-and-Privacy)
+- [System scope and actors](System-Scope-and-Actors)
+- [Accommodation and pricing](Accommodation-and-Pricing)
+- [Booking and notifications](Booking-and-Notifications)
+- [Day trips and attractions](Tourism-and-Star-Tours)
+- [Administration, security and privacy](Administration-Security-and-Privacy)
 
-### Megvalósítás
+### Implementation
 
-- [Technikai követelmények és tesztelés](Technical-Architecture-and-Testing)
-- [MVP prioritások és roadmap](MVP-Roadmap)
-- [Fogalomtár](Glossary)
+- [Architecture and testing](Technical-Architecture-and-Testing)
+- [MVP roadmap](MVP-Roadmap)
+- [Glossary](Glossary)
