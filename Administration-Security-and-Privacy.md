@@ -1,158 +1,83 @@
-# Adminisztráció, biztonság és adatvédelem
+# Administration, security and privacy
 
-## 13. Adminisztrációs követelmények
+## 13. Administration
 
 <a name="fr-admin-001"></a>
-### FR-ADMIN-001 – Adminisztrátori hitelesítés
 
-Prioritás: P0
+### FR-ADMIN-001 — Administrator authentication
 
-Az adminfelület csak hitelesített adminisztrátor számára érhető el.
+**Priority:** P0
 
-#### Elfogadási feltételek
-
-- Bejelentkezés e-mail-címmel és jelszóval történik.
-- Hibás adatok esetén általános hibaüzenet jelenik meg.
-- A jelszó nem kerül egyszerű szövegként tárolásra.
-- Kijelentkezés után a védett oldalak nem érhetők el.
-- Jogosulatlan API-kérés HTTP 401 vagy 403 választ kap.
+Only authenticated administrators can access the admin area. Sign-in requires an email address and password. Invalid credentials produce a generic error. Passwords must never be stored in plain text. Signing out ends access to protected pages. Unauthorised API requests receive HTTP 401 or 403.
 
 <a name="fr-admin-002"></a>
-### FR-ADMIN-002 – Teljes tartalomkezelési jogosultság
 
-Prioritás: P0
+### FR-ADMIN-002 — Content management permissions
 
-Minden adminisztrátor módosíthatja:
+**Priority:** P0
 
-| Tartalomtípus |
-| --- |
-| Mindkét panzió |
-| Panzióleírások |
-| Panziótörténetek |
-| Képek és galériák |
-| Szobatípusok |
-| Aktuális árak |
-| Szolgáltatások |
-| Szolgáltatások díjmentes vagy fizetős besorolása |
-| Foglalási kérelmek |
-| Csillagtúrák |
-| Programpontok |
-| Tevékenységek |
-| Címkék |
-| Alternatív programok |
-| Fordítások |
+All authenticated administrators have the same permissions across both guesthouses. There is no separate content editor role. Persist changes in the database.
 
-#### Elfogadási feltételek
-
-- Nincs panziónkénti adminisztrátori korlátozás.
-- Nincs külön tartalomszerkesztői szerepkör.
-- Minden hitelesített admin ugyanazokkal a jogokkal rendelkezik.
-- A módosítások perzisztensen adatbázisba kerülnek.
+| Area | Editable records |
+| --- | --- |
+| Accommodation | Both guesthouses, descriptions, histories, images, galleries, room types and current prices |
+| Services and bookings | Services, free or paid classifications and booking requests |
+| Tourism and languages | Day trips, itinerary stops, activities, tags, alternative activities and translations |
 
 <a name="fr-admin-003"></a>
-### FR-ADMIN-003 – Foglalási kérelmek kezelése
 
-Prioritás: P0
+### FR-ADMIN-003 — Booking request management
 
-Az adminisztrátor megtekintheti és kezelheti a foglalási kérelmeket.
+**Priority:** P0
 
-#### Elfogadási feltételek
+The unfiltered list shows requests for every guesthouse the administrator can access. Administrators can filter by guesthouse and status, open a request, change its status and add internal notes. A protected link in the notification email opens the relevant request directly. Internal notes are visible only to staff.
 
-- A foglalások listázhatók.
-- Szűrés nélkül a lista minden, az adminisztrátor számára elérhető panzió foglalását mutatja.
-- A foglalások panzió és állapot szerint szűrhetők.
-- A foglalás részletes adatai megnyithatók.
-- Az adminisztrátor állapotot módosíthat, és az értesítő e-mailből érkező védett hivatkozásról közvetlenül megnyithatja az adott foglalást.
-- Az adminisztrátor belső megjegyzést adhat hozzá.
-- A belső megjegyzést a vendég nem látja.
-
-## 15. Biztonsági követelmények
+## 15. Security
 
 <a name="nfr-sec-001"></a>
-### NFR-SEC-001 – Foglalási rate limit
 
-Prioritás: P0
+### NFR-SEC-001 — Booking request rate limits
 
-A publikus foglalási endpointot korlátozni kell.
+**Priority:** P0
 
-#### Kezdeti limitek
-
-| Korlát | Érték |
+| Limit on the public booking endpoint | Initial value |
 | --- | --- |
-| IP-címenként | 5 kérés / 10 perc |
-| E-mail-címenként | 3 kérés / óra |
-| IP-címenként naponta | 20 kérés |
+| Per IP address | 5 requests per 10 minutes |
+| Per email address | 3 requests per hour |
+| Per IP address per day | 20 requests |
 
-#### Elfogadási feltételek
-
-- Limit elérésekor HTTP 429 válasz érkezik.
-- A válasz tartalmazhat Retry-After fejlécet.
-- A rate limit nem csak frontendoldalon működik.
-- A limitet nem lehet egyszerű cookie-törléssel megkerülni.
+Enforce the limits on the server so that clearing cookies cannot reset them. Return HTTP 429 when a limit is reached. The response may include a `Retry-After` header.
 
 <a name="nfr-sec-002"></a>
-### NFR-SEC-002 – Botvédelem
 
-Prioritás: P1
+### NFR-SEC-002 — Bot protection
 
-A foglalási űrlapot Cloudflare Turnstile, hCaptcha vagy hasonló botvédelemmel kell ellátni.
+**Priority:** P1
 
-#### Elfogadási feltételek
-
-- A botvédelmi token szerveroldalon kerül ellenőrzésre.
-- Érvénytelen token esetén a foglalás nem jön létre.
-- A token egyszer használható.
-- A backend nem bízik meg kizárólag a frontend eredményében.
+Protect the booking form with Cloudflare Turnstile, hCaptcha or an equivalent service. The backend must verify the single-use token independently of the frontend and reject a booking if the token is invalid.
 
 <a name="nfr-sec-003"></a>
-### NFR-SEC-003 – Inputvalidáció
 
-Prioritás: P0
+### NFR-SEC-003 — Input validation
 
-Minden felhasználói adatot frontend- és backendoldalon is validálni kell.
+**Priority:** P0
 
-#### Elfogadási feltételek
-
-- Maximális mezőhosszak vannak meghatározva.
-- Hibás e-mail-cím nem fogadható el.
-- Érvénytelen dátumtartomány nem fogadható el.
-- Negatív vendég- vagy szobaszám nem fogadható el.
-- Nem létező panzió vagy szobatípus nem fogadható el.
-- A szabad szöveg HTML-ként nem renderelhető.
+Validate all user input in both the frontend and backend. Define maximum field lengths. Reject malformed email addresses, invalid date ranges, negative guest or room counts and unknown guesthouses or room types. Render free text safely without interpreting it as HTML.
 
 <a name="nfr-sec-004"></a>
-### NFR-SEC-004 – Admin login védelme
 
-Prioritás: P0
+### NFR-SEC-004 — Administrator sign-in protection
 
-Az adminisztrátori belépési kísérleteket korlátozni kell.
+**Priority:** P0
 
-#### Elfogadási feltételek
+Limit sign-in attempts both per IP address and per administrator email address. Use the same error message for an unknown address and an incorrect password. Hash passwords with Argon2id or bcrypt.
 
-- IP-címenkénti korlát alkalmazandó.
-- Admin e-mail-címenkénti korlát alkalmazandó.
-- Nem létező e-mail és hibás jelszó esetén azonos hibaüzenet jelenik meg.
-- A jelszavak Argon2id vagy bcrypt használatával tárolandók.
-
-## 16. Adatvédelmi követelmények
+## 16. Privacy
 
 <a name="nfr-priv-001"></a>
-### NFR-PRIV-001 – Személyes adatok kezelése
 
-Prioritás: P0
+### NFR-PRIV-001 — Personal data
 
-A rendszer személyes adatként kezeli:
+**Priority:** P0
 
-- a vendég nevét;
-- e-mail-címét;
-- telefonszámát;
-- utazási dátumait;
-- foglalási megjegyzését.
-
-#### Elfogadási feltételek
-
-- A teljes foglalási request nem kerül alkalmazáslogba.
-- Az e-mail-cím logban maszkolva jelenik meg.
-- A foglaláskezelési token nem kerül logba.
-- A localStorage nem tartalmaz foglalási vagy személyes adatot.
-- A kedvencek kizárólag túraazonosítókat tartalmaznak.
+Treat guest names, email addresses, phone numbers, travel dates and booking notes as personal data. Never log the full booking request or a booking management token. Mask email addresses in logs. Keep booking and personal data out of `localStorage`. Favourites identify tours only.
