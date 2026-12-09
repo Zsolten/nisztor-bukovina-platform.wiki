@@ -1,98 +1,50 @@
-# Technikai követelmények és tesztelés
+# Technical architecture and testing
 
-## 17. Technikai követelmények
+## 17. Technical requirements
 
 <a name="nfr-tech-001"></a>
-### NFR-TECH-001 – Frontend
 
-A frontend technológiai alapja:
+### NFR-TECH-001 — Frontend
 
-- React;
-- TypeScript;
-- Vite;
-- reszponzív kialakítás;
-- háromnyelvű routing;
-- localStorage-alapú kedvenckezelés.
+Build a responsive frontend with React, TypeScript and Vite. Support routing in three languages and store favourite tours in browser `localStorage`.
 
 <a name="nfr-tech-002"></a>
-### NFR-TECH-002 – Backend
 
-A backend technológiai alapja:
+### NFR-TECH-002 — Backend
 
-- Java;
-- Spring Boot;
-- Spring Security;
-- REST API;
-- Bean Validation;
-- moduláris rétegezett architektúra.
+Use Java, Spring Boot, Spring Security, a REST API and Bean Validation. Organise the backend into modules with internal layers.
 
 <a name="nfr-tech-003"></a>
-### NFR-TECH-003 – Adatbázis
 
-A tartós üzleti adatokat PostgreSQL-adatbázisban kell tárolni.
+### NFR-TECH-003 — Database
 
-A kedvenc túrák nem kerülnek PostgreSQL-be az MVP-ben.
+Store persistent business data in PostgreSQL. In the MVP, favourite tours are stored only in the browser.
 
 <a name="nfr-tech-004"></a>
-### NFR-TECH-004 – Backend modulok
 
-A backend legalább az alábbi modulokat tartalmazza:
+### NFR-TECH-004 — Backend modules
 
-| Modul |
-| --- |
-| guesthouse |
-| room type |
-| pricing |
-| service |
-| booking |
-| authentication |
-| administration |
-| notification |
-| activity |
-| star tour |
-| translation |
+At minimum, provide modules for guesthouses, room types, pricing, services, bookings, authentication, administration, notifications, activities, day trips (star tours) and translations. The MVP requires no backend module for favourites.
 
-A kedvencekhez az MVP-ben nem szükséges backend modul.
-
-## 18. Kötelező automatikus tesztek
+## 18. Required automated tests
 
 <a name="nfr-test-001"></a>
-### NFR-TEST-001 – Ár- és foglalási tesztek
 
-Prioritás: P0
+### NFR-TEST-001 — Pricing and booking
 
-Automatikus teszt szükséges legalább az alábbi esetekhez:
+**Priority:** P0
 
-| Tesztelendő funkció |
-| --- |
-| 0–3 éves gyermek ingyenes |
-| 3–10 éves gyermekár |
-| Felnőttár |
-| Egyágyas felár |
-| 11%-os adótartalom |
-| 1%-os idegenforgalmi adó |
-| Férőhely-számítás |
-| Éjszakák számítása |
-| 30 fős online limit |
-| Hibás dátumtartomány |
-| Foglalási állapotváltások |
-| Kezelési token jogosultsága és lejárata |
-| Jogosulatlan adminhozzáférés |
+| Area | Required coverage |
+| --- | --- |
+| Guest rates | Free stays for children aged 0–3, the child rate for ages 3–10 and the adult rate |
+| Charges and taxes | Single-room supplement, included 11% tax and 1% tourist tax |
+| Capacity and dates | Room capacity, number of nights, 30-person online limit and invalid date ranges |
+| Booking and access | Status transitions, management token permissions and expiry, and unauthorised administrator access |
 
 <a name="nfr-test-002"></a>
-### NFR-TEST-002 – Kedvencek frontendtesztjei
 
-Prioritás: P1
+### NFR-TEST-002 — Frontend favourites
 
-Automatikus frontendteszt szükséges az alábbi esetekhez:
+**Priority:** P1
 
-| Tesztelendő funkció |
-| --- |
-| Túra hozzáadása a kedvencekhez |
-| Duplikált hozzáadás megakadályozása |
-| Túra eltávolítása |
-| Kedvencek betöltése localStorage-ból |
-| Hibás JSON kezelése |
-| Üres kedvenclista kezelése |
-| Teljes lista törlése |
-| Nem létező túraazonosító kezelése |
+Test adding a tour, preventing duplicates, removing one tour, loading favourites from `localStorage`, handling invalid JSON, displaying an empty list, clearing the entire list and handling a tour ID that no longer exists.
