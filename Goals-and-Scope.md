@@ -1,58 +1,59 @@
-# Célok és hatókör
+# Goals and scope
 
-> A részletes megvalósítási szabályokat a kapcsolódó `FR-*` követelmények határozzák meg. Ez az oldal a termékcélt és az MVP-határokat rögzíti.
+The linked requirements specify the detailed implementation rules. This page defines the product goals and the boundaries of the minimum viable product (MVP).
 
 <a name="goal-010"></a>
-## GOAL-010 - Azonnali kérelem-visszaigazolás
 
-A sikeresen elmentett foglalási kérés azonnal `RECEIVED` állapotba kerül. A vendég a saját nyelvén visszaigazoló e-mailt kap, amely egyértelműen jelzi, hogy a kérés még nem elfogadott foglalás. Ezzel egy időben a kiválasztott panzió foglalási értesítési címzettjei is értesülnek az új kérésről; az e-mail kézbesítési hibája egyik esetben sem módosíthatja a már elmentett foglalási kérelmet.
+### GOAL-010 — Acknowledge requests immediately
 
-Kapcsolódó követelmény: [FR-BOOK-004](Booking-and-Notifications#fr-book-004), [FR-BOOK-005](Booking-and-Notifications#fr-book-005), [FR-EMAIL-001](Booking-and-Notifications#fr-email-001), [FR-EMAIL-002](Booking-and-Notifications#fr-email-002).
+A saved request immediately becomes `RECEIVED`. Email the guest in their preferred language and explain that the stay still awaits confirmation. At the same time, notify the selected guesthouse’s booking recipients. A delivery failure on either side must preserve the saved request.
+
+[FR-BOOK-004](Booking-and-Notifications#fr-book-004) · [FR-BOOK-005](Booking-and-Notifications#fr-book-005) · [FR-EMAIL-001](Booking-and-Notifications#fr-email-001) · [FR-EMAIL-002](Booking-and-Notifications#fr-email-002)
 
 <a name="goal-011"></a>
-## GOAL-011 - Bizalomépítő panzióbemutatás
 
-A látogató hiteles, részletes és többnyelvű információból dönthessen: valódi képek, kapcsolattartási adatok, családi vagy panziótörténet, szobák, szolgáltatások és árak.
+### GOAL-011 — Help visitors choose a guesthouse with confidence
 
-Kapcsolódó követelmény: [FR-GH-001](Accommodation-and-Pricing#fr-gh-001), [FR-GH-002](Accommodation-and-Pricing#fr-gh-002).
+Provide genuine photos, contact details, the family or property history, rooms, services and prices in multiple languages.
+
+[FR-GH-001](Accommodation-and-Pricing#fr-gh-001) · [FR-GH-002](Accommodation-and-Pricing#fr-gh-002)
 
 <a name="goal-012"></a>
-## GOAL-012 - Egyszerű és hozzáférhető használat
 
-A látogató segítség nélkül találja meg a fontos információkat, és fiók létrehozása nélkül küldhessen foglalási kérelmet asztali és mobilnézetben is.
+### GOAL-012 — Make the site easy to use and accessible
 
-Kapcsolódó követelmény: [FR-BOOK-001](Booking-and-Notifications#fr-book-001), [FR-BOOK-003](Booking-and-Notifications#fr-book-003).
+Visitors can find essential information unaided and submit a request without creating an account, on mobile and desktop.
+
+[FR-BOOK-001](Booking-and-Notifications#fr-book-001) · [FR-BOOK-003](Booking-and-Notifications#fr-book-003)
 
 <a name="goal-013"></a>
-## GOAL-013 - Foglalási kérés kezelése fiók nélkül
 
-A vendég a visszaigazoló e-mailben kapott biztonságos kezelési linken fiók nélkül megtekintheti, módosíthatja vagy lemondhatja a még el nem fogadott kérését. Megerősített kérés közvetlen módosítása és önkiszolgáló lemondása nem része az MVP-nek; az ilyen változás közvetlen egyeztetést igényel a panzióval.
+### GOAL-013 — Manage a request without an account
 
-Kapcsolódó követelmény: [FR-BOOK-007](Booking-and-Notifications#fr-book-007), [FR-BOOK-008](Booking-and-Notifications#fr-book-008), [FR-BOOK-009](Booking-and-Notifications#fr-book-009).
+The secure link in the acknowledgement email lets guests view, amend or cancel a pending request. Changes and cancellations after confirmation require direct contact with the guesthouse.
+
+[FR-BOOK-007](Booking-and-Notifications#fr-book-007) · [FR-BOOK-008](Booking-and-Notifications#fr-book-008) · [FR-BOOK-009](Booking-and-Notifications#fr-book-009)
 
 <a name="goal-014"></a>
-## GOAL-014 - Közvetlen kapcsolatfelvétel
 
-A telefonszám és e-mail-cím minden fontos döntési ponton könnyen megtalálható, különösen a panzióoldalakon, a foglalási folyamatban és a 20 vagy több fős csoportos érdeklődésnél.
+### GOAL-014 — Make it easy to contact staff
+
+Show phone and email details at decision points, especially on guesthouse pages, in the booking flow and for group enquiries of 20 or more people.
 
 <a name="goal-015"></a>
-## GOAL-015 - Önálló turisztikai tartalom
 
-A csillagtúrák a foglalástól függetlenül böngészhetők. A látogató természeti és történelmi programok között válogathat, majd a kedvenceit helyben, a böngészőben mentheti.
+### GOAL-015 — Let visitors explore the region independently
 
-Kapcsolódó követelmény: [Csillagtúrák és turisztikai tartalom](Tourism-and-Star-Tours).
+Visitors can browse nature and history itineraries independently of booking and save favourites in their browser. [Day trips and attractions](Tourism-and-Star-Tours)
 
 <a name="goal-016"></a>
-## GOAL-016 - E-mail-központú, közös foglaláskezelés
 
-Az e-mailes értesítés a napi foglaláskezelés belépési pontja: a Nisztor és Bukovina Panzió saját értesítési címzettjei megkapják a hozzájuk tartozó kéréseket, ugyanakkor a két panzió ugyanazt a címet is használhatja. Az adminisztrátorok egy közös adminfelületen látják és kezelik mindkét panzió foglalásait. Az e-mailből indított műveletek mindig védett adminoldalon, külön megerősítéssel történnek.
+### GOAL-016 — Use email for shared booking management
 
-Kapcsolódó követelmény: [FR-ADMIN-003](Administration-Security-and-Privacy#fr-admin-003), [FR-EMAIL-002](Booking-and-Notifications#fr-email-002), [FR-EMAIL-003](Booking-and-Notifications#fr-email-003).
+Email is the starting point for daily booking work. Nisztor and Bukovina can have separate notification recipients or share an address. Administrators manage requests for both properties in one interface. Actions initiated from an email require separate confirmation on a protected admin page.
 
-## MVP-n kívüli elemek
+[FR-ADMIN-003](Administration-Security-and-Privacy#fr-admin-003) · [FR-EMAIL-002](Booking-and-Notifications#fr-email-002) · [FR-EMAIL-003](Booking-and-Notifications#fr-email-003)
 
-- online fizetés és előlegfizetés;
-- konkrét fizikai szobák automatikus kiosztása;
-- felhasználói vendégfiókok;
-- többnapos útvonaltervező;
-- teljes AI-alapú programgenerálás.
+## Outside the MVP
+
+Online payments and deposits, automatic allocation of individual rooms, guest accounts, multi-day route planning and fully AI-generated itineraries.
