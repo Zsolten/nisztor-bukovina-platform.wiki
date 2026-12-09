@@ -1,29 +1,23 @@
-# Termékvízió
+# Product vision
 
-## A probléma
+## The problem
 
-A két panzió vendégei rendszeresen ugyanazokat a kérdéseket teszik fel: mit érdemes megnézni a környéken, hogyan lehet megközelíteni egy helyszínt, van-e parkolás, mennyibe kerül a belépő, és az adott információ még érvényes-e. Sok online leírás elavult vagy hiányos, ezért a vendég nem tud magabiztosan programot választani.
+Guests at both properties regularly ask the same questions. What is worth visiting nearby? How do we get there? Where can we park? How much does admission cost, and is that information still current? Incomplete or outdated online descriptions make it difficult to choose a day out with confidence.
 
-Emellett a panzióknak olyan modern, többnyelvű weboldalra van szükségük, ahol a szobák, szolgáltatások, árak és kapcsolattartási adatok egyértelműen megjelennek, és a foglalási kérés gyorsan elküldhető.
+The guesthouses also need a modern, multilingual website where visitors can find rooms, services, prices and contact details, then send a booking request quickly.
 
-## A megoldás
+## The proposed solution
 
-A Nisztor-Bukovina Platform két bukovinai panzió közös, többnyelvű digitális felülete. Egy helyen biztosítja:
-
-- a panziók hiteles bemutatását;
-- a szobatípusok, szolgáltatások és árak áttekintését;
-- az előzetes árkalkulációval támogatott foglalási kérés elküldését;
-- a helyi, gyakorlati tapasztalatra épülő csillagtúrák és látnivalók böngészését;
-- a foglalási kérés vendégfiók nélküli kezelését.
+The Nisztor–Bukovina Platform gives the two guesthouses a shared multilingual website. Visitors can get to know each property, compare room types, services and rates, see an estimate before requesting a stay, and discover day trips and attractions recommended by people who know the area. Guests can manage their request without creating an account.
 
 ## Vision statement
 
-Közvetlen és megbízható digitális kapcsolat a vendégek és a panziók között: egyszerű foglalási kérés, előre látható költségek, hiteles szállásinformációk és naprakész helyi programajánlatok felhasználói fiók létrehozása nélkül.
+Give guests a direct, reliable way to reach the guesthouses, understand the cost of a stay and plan their time in the area with up-to-date local advice.
 
-## Termékelvek
+## Product principles
 
-- A foglalási kérelem nem automatikus szobafoglalás; a panzió kapacitást ellenőriz és később dönt.
-- A vendég nem hoz létre fiókot, és nem jelentkezik be.
-- A turisztikai tartalom helyi tapasztalatra, nem általános internetes leírásokra épül.
-- A csillagtúrák a foglalási folyamattól függetlenül használhatók.
-- A rendszer szigorú moduláris monolitként készül, nem mikroservice-rendszerként.
+- Staff check capacity before deciding whether to confirm a booking request.
+- Guests can use the platform without registering or signing in.
+- Local experience guides the tourism content.
+- Visitors can explore day trips independently of booking a stay.
+- The system uses a modular monolith with strict module boundaries.
