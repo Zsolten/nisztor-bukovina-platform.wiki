@@ -1,354 +1,154 @@
-# Panziók, szobatípusok, szolgáltatások és árazás
+# Guesthouses, room types, services and pricing
 
-## 4. Panzióbemutatási követelmények
+## 4. Guesthouse profiles
 
 <a name="fr-gh-001"></a>
-### FR-GH-001 – Két panzió megjelenítése
 
-Prioritás: P0
+### FR-GH-001 — Separate guesthouse listings
 
-A rendszernek két külön panzió adatait kell kezelnie és megjelenítenie.
+**Priority:** P0
 
-Minden panzióhoz külön tartalom, képgaléria, szobatípus, szolgáltatás, árlista és kapcsolattartási információ tartozhat.
+Each guesthouse can have its own content, gallery, room types, services, prices and contact details.
 
-#### Elfogadási feltételek
-
-- A publikus oldalon mindkét panzió megjelenik.
-- A látogató meg tudja nyitni mindkét panzió részletes oldalát.
-- A két panzió adatai egymástól függetlenül módosíthatók.
-- Egy panzió inaktívvá tehető anélkül, hogy az adatait törölni kellene.
+- Visitors can see both guesthouses and open a detail page for each.
+- Staff can update either profile independently and deactivate a guesthouse while retaining its records.
 
 <a name="fr-gh-002"></a>
-### FR-GH-002 – Panzió részletes bemutatása
 
-Prioritás: P0
+### FR-GH-002 — Guesthouse detail page
 
-A panzió részletes oldalának tartalmaznia kell:
+**Priority:** P0
 
-- a panzió nevét;
-- rövid és részletes bemutatását;
-- eredet- vagy családtörténetét;
-- kapcsolattartási adatait;
-- címét;
-- fő képét;
-- képgalériáját;
-- szobatípusait;
-- szolgáltatásait;
-- nyilvános árlistáját;
-- foglalási kérelem indítására szolgáló lehetőséget.
+Show the name, short introduction, full description, guesthouse or family history, contact details, address, cover image, gallery, room types, services and public price list. Give visitors a way to start a booking request.
 
-#### Elfogadási feltételek
-
-- Minden panzióhoz megjelenik legalább egy kép.
-- A bemutatkozó tartalom mobilon és asztali nézetben is olvasható.
-- A foglalási oldal a kiválasztott panzió adataival nyílik meg.
-- Az adminisztrátori módosítások megjelennek a publikus felületen.
+- Display at least one image per guesthouse. The introduction must be readable on mobile and desktop.
+- Open the booking form with the guesthouse already selected. Staff edits must appear on the public page.
 
 <a name="fr-gh-003"></a>
-### FR-GH-003 – Többnyelvű panziótartalom
 
-Prioritás: P0
+### FR-GH-003 — Multilingual content
 
-A panziók publikus tartalmainak magyar, román és angol nyelven kell megadhatónak lenniük.
+**Priority:** P0
 
-A fordítható mezők közé tartozik:
+Support Hungarian, Romanian and English for the name, short and full descriptions, history, service descriptions and room type descriptions.
 
-- név;
-- rövid leírás;
-- részletes leírás;
-- történet;
-- szolgáltatásleírás;
-- szobatípus-leírás.
+- Visitors can switch languages and keep their selection as they navigate.
+- Use the designated default language when a translation is missing. Staff can edit each language independently.
 
-#### Elfogadási feltételek
-
-- A látogató nyelvet válthat.
-- A kiválasztott nyelv oldalváltáskor megmarad.
-- Hiányzó fordítás esetén a rendszer előre meghatározott alapnyelvet használ.
-- Az adminisztrátor nyelvenként külön szerkesztheti a tartalmakat.
-
-## 5. Szobatípus-követelmények
+## 5. Room types
 
 <a name="fr-room-001"></a>
-### FR-ROOM-001 – Szobatípus-alapú működés
 
-Prioritás: P0
+### FR-ROOM-001 — Request rooms by type
 
-A rendszer nem kezel egyedileg foglalható fizikai szobákat vagy szobaszámokat.
+**Priority:** P0
 
-A rendszer az alábbi szobatípusokat kezeli:
-
-- egyágyas;
-- kétágyas;
-- háromágyas;
-- négyágyas.
-
-A szobatípusok panziónként eltérhetnek.
-
-#### Elfogadási feltételek
-
-- A látogató nem választhat konkrét szobaszámot.
-- A látogató szobatípust és darabszámot választhat.
-- A konkrét szobák elosztását nem végzi el automatikusan a rendszer.
-- A szobakiosztás utólagos személyes egyeztetéssel történik.
+Each guesthouse can offer a different selection of single, double, triple and quadruple rooms. Visitors choose a type and quantity. Individual room numbers are assigned later in consultation with staff. The platform does not offer individual room selection or automatic allocation.
 
 <a name="fr-room-002"></a>
-### FR-ROOM-002 – Szobatípus adatainak kezelése
 
-Prioritás: P0
+### FR-ROOM-002 — Room type records
 
-Minden szobatípusnak az alábbi adatokat kell tartalmaznia:
+**Priority:** P0
 
-| Mező | Kötelező |
+| Field | Required |
 | --- | --- |
-| Név | Igen |
-| Férőhely | Igen |
-| Rövid leírás | Igen |
-| Részletes leírás | Nem |
-| Képek | Nem |
-| Felszereltség | Nem |
-| Aktív állapot | Igen |
+| Name | Yes |
+| Capacity | Yes |
+| Short description | Yes |
+| Full description | No |
+| Images | No |
+| Amenities | No |
+| Active status | Yes |
 
-#### Elfogadási feltételek
-
-- Az adminisztrátor létrehozhat és módosíthat szobatípust.
-- Az adminisztrátor panzióhoz rendelheti a szobatípust.
-- Az inaktív szobatípus nem jelenik meg a foglalási folyamatban.
-- Egy szobatípus férőhelye pozitív egész szám.
+Staff can create and edit room types and assign them to a guesthouse. Capacity must be a positive integer. The booking form lists only active room types.
 
 <a name="fr-room-003"></a>
-### FR-ROOM-003 – Férőhely-ellenőrzés
 
-Prioritás: P0
+### FR-ROOM-003 — Capacity check
 
-A rendszernek ki kell számítania a kiválasztott szobatípusok összes férőhelyét.
+**Priority:** P0
 
-A foglalási kérelem csak akkor küldhető el, ha a kiválasztott férőhely legalább megegyezik a teljes vendéglétszámmal.
+Total capacity is the sum of single rooms × 1, double rooms × 2, triple rooms × 3 and quadruple rooms × 4. The frontend updates the total immediately. The backend repeats the calculation and rejects a request if capacity is below the total number of guests, including children aged 0–3.
 
-#### Számítás
-
-```text
-Teljes férőhely =
-    egyágyas szobák száma × 1
-  + kétágyas szobák száma × 2
-  + háromágyas szobák száma × 3
-  + négyágyas szobák száma × 4
-```
-
-#### Elfogadási feltételek
-
-- A férőhely számítása a frontendben azonnal frissül.
-- A backend ugyanazt a számítást ismételten ellenőrzi.
-- Elégtelen férőhely esetén a foglalás nem küldhető el.
-- A 0–3 éves gyermekek is beleszámítanak a férőhelyigénybe.
-
-## 6. Vendégkategóriák és árazás
+## 6. Guest categories and pricing
 
 <a name="fr-price-001"></a>
-### FR-PRICE-001 – Életkor szerinti vendégkategóriák
 
-Prioritás: P0
+### FR-PRICE-001 — Age-based rates
 
-A foglalási folyamat három vendégkategóriát kezel.
+**Priority:** P0
 
-| Kategória | Árazás |
+| Guest category | Rate |
 | --- | --- |
-| 0–3 éves gyermek | Ingyenes |
-| 3–10 éves gyermek | Gyermekár |
-| 10 év feletti vendég | Felnőttár |
+| Child aged 0–3 | Free |
+| Child aged 3–10 | Child rate |
+| Guest over 10 | Adult rate |
 
-#### Elfogadási feltételek
-
-- Mindhárom kategória külön mezőben adható meg.
-- A vendégek száma nem lehet negatív.
-- Legalább egy fizető vagy nem fizető vendéget meg kell adni.
-- A 0–3 éves gyermekek díja nulla.
-- A 3–10 éves gyermekek után a gyermekár alkalmazandó.
-- A 10 év feletti vendégek után felnőttár alkalmazandó.
+Provide a separate count for each category. Counts must be nonnegative and include at least one guest, whether paying or staying free.
 
 <a name="fr-price-002"></a>
-### FR-PRICE-002 – Nyilvános árlista
 
-Prioritás: P0
+### FR-PRICE-002 — Public price list
 
-A látogatónak foglalás indítása nélkül is meg kell tudnia tekinteni az aktuális árakat.
+**Priority:** P0
 
-Az árlista tartalmazza:
-
-| Árelem | Megjelenítés |
-| --- | --- |
-| Felnőttár | Személy/éjszaka |
-| Gyermekár | 3–10 év, személy/éjszaka |
-| 0–3 éves gyermek | Ingyenes |
-| Egyágyas felár | Szoba/éjszaka |
-
-#### Elfogadási feltételek
-
-- Az árlista elérhető a foglalási oldal megnyitása előtt.
-- Az árak panziónként eltérhetnek.
-- A megjelenített árak pénzneme egyértelműen látható.
-- Az adminisztrátor az adott panzió aktuális árait egyetlen Árkezelés felületen módosíthatja.
-- Az MVP-ben az árakhoz nem tartozik ütemezett vagy szezonális érvényességi időszak.
+Visitors can view current prices and their currency before opening the booking form. Show the adult and child (ages 3–10) rates per person per night, free accommodation for children aged 0–3, and the single-room supplement per room per night. Staff edit current rates on one pricing screen per guesthouse. Scheduled or seasonal rates are outside the MVP.
 
 <a name="fr-price-003"></a>
-### FR-PRICE-003 – Egyágyas szoba felára
 
-Prioritás: P0
+### FR-PRICE-003 — Single-room supplement
 
-Az egyágyas szobák használatához külön felár tartozik.
+**Priority:** P0
 
-#### Számítás
-
-```text
-Egyágyas felár =
-egyágyas szobák száma × éjszakák száma × napi felár
-```
-
-#### Elfogadási feltételek
-
-- A felár az árösszesítőben külön sorban jelenik meg.
-- A felár panziónként módosítható.
-- Nulla egyágyas szoba esetén a felár nulla.
-- A backend nem fogadja el a kliens által küldött végösszeget ellenőrzés nélkül.
+Multiply the number of single rooms by the number of nights and the nightly supplement. Show the result separately in the price summary. The supplement is configurable per guesthouse and totals zero when no single rooms are selected. The backend verifies the total sent by the client.
 
 <a name="fr-price-004"></a>
-### FR-PRICE-004 – Dinamikus árkalkuláció
 
-Prioritás: P0
+### FR-PRICE-004 — Live estimate
 
-A rendszer a foglalási adatok módosításakor automatikusan újraszámítja a várható fizetendő összeget.
+**Priority:** P0
 
-A kalkuláció bemenetei:
-
-| Bemenet |
-| --- |
-| Kiválasztott panzió |
-| Érkezési dátum |
-| Távozási dátum |
-| Éjszakák száma |
-| Felnőttek száma |
-| 3–10 éves gyermekek száma |
-| 0–3 éves gyermekek száma |
-| Szobatípusok és darabszámok |
-| Egyágyas felár |
-| Aktuális árpolitika |
-
-#### Elfogadási feltételek
-
-- Az összeg az adatok változtatásakor frissül.
-- A kalkuláció nem igényel oldalfrissítést.
-- A számított végösszeg elküldés előtt látható.
-- A backend újraszámítja az összeget.
-- A backend által számított összeg tekintendő végleges kalkulációnak.
+Use the selected guesthouse, arrival and departure dates, number of nights, counts for all three age groups, room types and quantities, single-room supplement and current pricing policy. Update the estimate as inputs change without reloading the page. Display it before submission. The backend recalculates the total and its result is authoritative.
 
 <a name="fr-price-005"></a>
-### FR-PRICE-005 – Árlebontás
 
-Prioritás: P0
+### FR-PRICE-005 — Itemised estimate
 
-A foglalás elküldése előtt a rendszernek részletes árlebontást kell megjelenítenie.
+**Priority:** P0
 
-#### Kötelező megjelenített elemek
+Before submission, show separate lines for adults, children aged 3–10, children aged 0–3 (zero charge) and single-room supplements. Highlight the total. Label the amount as an estimate and explain that the guesthouse must confirm the booking.
 
-| Árösszetevő |
-| --- |
-| Felnőttek szállásdíja |
-| 3–10 éves gyermekek szállásdíja |
-| 0–3 éves gyermekek díja: 0 |
-| Egyágyas szobák felára |
-| Fizetendő végösszeg |
-
-#### Elfogadási feltételek
-
-- Az árlebontás a foglalás beküldése előtt látható.
-- Minden összetevő külön sorban jelenik meg.
-- A végösszeg vizuálisan kiemelt.
-- A felület jelzi, hogy az összeg előzetes kalkuláció.
-- A felület jelzi, hogy a végleges foglalás utólagos visszaigazolást igényel.
-
-## 9. Panziószolgáltatások
+## 9. Guesthouse services
 
 <a name="fr-service-001"></a>
-### FR-SERVICE-001 – Szolgáltatások kezelése
 
-Prioritás: P0
+### FR-SERVICE-001 — Service catalogue
 
-A szolgáltatások panziónként kezelendők.
+**Priority:** P0
 
-Minden szolgáltatás az alábbi adatokat tartalmazhatja:
-
-| Mező |
-| --- |
-| Név |
-| Rövid leírás |
-| Részletes leírás |
-| Kép vagy ikon |
-| Díjmentes vagy fizetős állapot |
-| Aktív állapot |
-
-#### Elfogadási feltételek
-
-- Az adminisztrátor szolgáltatást hozhat létre.
-- A szolgáltatás egy adott panzióhoz rendelhető.
-- A szolgáltatás inaktívvá tehető.
-- A publikus oldalon csak aktív szolgáltatások jelennek meg.
-- A fizetős szolgáltatás lokalizált „Fizetős” jelöléssel jelenik meg, konkrét ár nélkül.
-- A szolgáltatáskatalógusban nem kezelhető ár, áregység vagy szezonális árszabály.
+Each guesthouse manages its own services. A record can include a name, short and full descriptions, image or icon, free or paid classification and active status. Staff can create services, assign them to a guesthouse and deactivate them. List only active services publicly. Use a translated “Paid” label without quoting a price. The catalogue does not maintain prices, pricing units or seasonal rules.
 
 <a name="fr-service-002"></a>
-### FR-SERVICE-002 – Fizetős szolgáltatások jelölése
 
-Prioritás: P0
+### FR-SERVICE-002 — Identifying paid services
 
-A szolgáltatások panziónként díjmentes vagy fizetős besorolást kaphatnak. A konkrét szolgáltatási árakról a vendég közvetlenül érdeklődik.
+**Priority:** P0
 
-#### Elfogadási feltételek
-
-- Ugyanaz a szolgáltatás a két panziónál eltérő díjmentes vagy fizetős besorolást kaphat.
-- Az aktív fizetős szolgáltatás a publikus oldalon lokalizált jelöléssel jelenik meg.
-- A publikus szolgáltatáslista nem jelenít meg konkrét szolgáltatási árat.
-- A szolgáltatáskatalógus nem tartalmaz időszakot, szezonális szabályt vagy áregységet.
+The same service may be free at one guesthouse and paid at the other. Label active paid services in the visitor’s language. Guests contact the guesthouse for prices. The catalogue has no validity periods, seasonal rules or pricing units.
 
 <a name="fr-service-003"></a>
-### FR-SERVICE-003 – Étkezési szolgáltatások
 
-Prioritás: P0
+### FR-SERVICE-003 — Breakfast and dinner
 
-A rendszernek támogatnia kell a reggeli és vacsora szolgáltatások megjelenítését.
+**Priority:** P0
 
-Mindkét szolgáltatásnál kezelhető:
-
-- felnőttár;
-- gyermekár;
-- leírás;
-- elérhetőség;
-- előzetes igénylés szükségessége;
-- kép;
-- aktív állapot.
-
-#### Elfogadási feltételek
-
-- A reggeli és vacsora külön szolgáltatásként jelenhet meg.
-- Az árak panziónként eltérhetnek.
-- A reggeli és vacsora aktuális árai kizárólag az adott panzió központi Árkezelés felületén módosíthatók.
-- A szolgáltatás jelezheti, hogy előzetes egyeztetés szükséges.
-- Az étkezési szolgáltatás nem kerül automatikusan a szállásdíjhoz.
+List breakfast and dinner separately. For each, support adult and child rates, a description, availability, an advance-request indicator, an image and active status. Rates may differ by guesthouse. Edit meal prices only on that guesthouse’s central pricing screen. Display any advance arrangements required and exclude meals from the automatic accommodation charge.
 
 <a name="fr-service-004"></a>
-### FR-SERVICE-004 – Ingyenes játékok
 
-Prioritás: P0
+### FR-SERVICE-004 — Free games and recreation
 
-A rendszernek meg kell jelenítenie a panziók ingyenesen használható játékait és szabadidős eszközeit.
+**Priority:** P0
 
-A kezdeti tartalom legalább:
-
-- tollaslabda;
-- pingpong.
-
-#### Elfogadási feltételek
-
-- A szolgáltatások ingyenesként vannak megjelölve.
-- A szolgáltatáshoz kép és leírás adható.
-- Az adminisztrátor további játékokat adhat hozzá.
-- Az inaktív játék nem jelenik meg a publikus oldalon.
+Initially list at least badminton and table tennis as free. Staff can add images, descriptions and further games. Hide inactive games from the public site.
