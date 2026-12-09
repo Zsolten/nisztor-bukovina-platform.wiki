@@ -1,15 +1,15 @@
-# Fogalomtár
+# Glossary
 
-| Fogalom | Jelentés |
+| Term | Meaning |
 | --- | --- |
-| Foglalási kérelem | A vendég által elküldött, még adminisztrátori jóváhagyásra váró szállásigény. |
-| `RECEIVED` | A foglalási kérelem sikeresen beérkezett. |
-| `UNDER_REVIEW` | Az adminisztrátor a kérést és a kapacitást ellenőrzi. |
-| `CONFIRMED` | A panzió elfogadta a foglalási kérést. |
-| `REJECTED` | A panzió elutasította a foglalási kérést. |
-| `CANCELLED` | A vendég vagy adminisztrátor lemondta a foglalási kérést. |
-| Kezelési link | E-mailben küldött, véletlenszerű tokennel védett link, amely kizárólag egy foglalási kéréshez biztosít hozzáférést. |
-| Szobatípus | Panzióhoz tartozó foglalható kategória, például kétágyas vagy háromágyas szoba; nem konkrét szobaszám. |
-| Csillagtúra | Egy nap alatt teljesíthető, előre összeállított helyi program és útvonal. |
-| Programpont | Csillagtúra egy időben és helyben meghatározott állomása vagy tevékenysége. |
-| Adminisztrátor | Hitelesített, a panziók és turisztikai tartalmak kezelésére jogosult felhasználó. |
+| Booking request | A guest’s request for accommodation, pending staff approval. |
+| `RECEIVED` | The system has successfully received the request. |
+| `UNDER_REVIEW` | Staff are reviewing the request and checking capacity. |
+| `CONFIRMED` | The guesthouse has accepted the request. |
+| `REJECTED` | The guesthouse has declined the request. |
+| `CANCELLED` | The guest or an administrator has cancelled the request. |
+| Management link | An emailed link protected by a random token that grants access to a single booking request. |
+| Room type | A category offered by a particular guesthouse, such as a double or triple room. Guests select the category rather than an individual room number. |
+| Day trip (star tour) | A local itinerary with a predefined route that can be completed in one day. |
+| Itinerary stop | A scheduled stop or activity at a particular time and place on a day trip. |
+| Administrator | An authenticated user authorised to manage both guesthouses and the tourism content. |
