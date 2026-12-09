@@ -1,209 +1,151 @@
-# Csillagtúrák és turisztikai tartalom
+# Self-drive day trips and attractions
 
-## 10. Hatókör és rögzített döntések
+## 10. Scope
 
 <a name="fr-tour-001"></a>
-### FR-TOUR-001 - Önálló, autós csillagtúra-modul
 
-Prioritás: P0
+### FR-TOUR-001 — Independent self-drive itineraries
 
-A csillagtúrák a weboldal önálló, publikus turisztikai részét képezik. A túrák nem tartoznak egyetlen panzióhoz sem; mindkét panzió vendégei és foglalás nélküli látogatók is elérhetik őket.
+**Priority:** P0
 
-Ebben a fejlesztési körben kizárólag **autós** túrák vannak. Gyalogos túra, GPX-import, gyalogos útvonalprofil és vendégoldali saját útvonaltervező nem része a hatókörnek.
+Day trips have their own public navigation entry. They are available to guests of either property and to visitors without a booking. A tour requires no guesthouse identifier. Active tourism content can be viewed independently of the booking process.
 
-#### Elfogadási feltételek
+This release covers driving routes and driving times only. Walking tours, walking route profiles, GPX import and visitor-built routes are outside scope.
 
-- A csillagtúrák külön menüpontban érhetők el.
-- A túra adatmodellje nem tartalmaz kötelező panzióazonosítót.
-- Az aktív turisztikai tartalom foglalástól függetlenül megtekinthető.
-- A publikus térképen csak autós útvonal és autós menetidő jelenik meg.
+## 11. Terminology
 
-## 11. Fogalmak
-
-| Fogalom | Jelentés |
+| Term | Meaning |
 | --- | --- |
-| Látnivaló | Önálló, meglátogatható turisztikai pont koordinátával, saját ikonnal, thumbnail-lel és leírással. |
-| Csillagtúra | Sorrendbe állított látnivalókból felépülő, autóval bejárható útvonal. |
-| Túraállomás | Egy látnivaló a konkrét csillagtúrán belüli sorrenddel. |
-| Ajánlott kitérő | Egy túrához kapcsolt, nem kötelező látnivaló. |
-| Útvonalszakasz | Két egymást követő túraállomás közötti, tényleges közúti szakasz. |
-| Útszakasz-megjegyzés | Egy konkrét útvonalszakasz vezetési figyelmeztetése, például köves út vagy esőben fokozott óvatosság. |
-| Távolságmátrix | Adatbázisban tárolt, látnivalópárok közötti, irányított autós km- és menetidő-adat. |
+| Attraction | An independently visitable point of interest with coordinates, an icon, a thumbnail and a description. |
+| Day trip (star tour) | A driving itinerary made up of attractions in a defined order. |
+| Tour stop | An attraction with an assigned position in a particular itinerary. |
+| Suggested detour | An optional attraction linked to a tour. |
+| Route segment | The actual road between two consecutive tour stops. |
+| Road note | Driving advice for a specific segment, such as a warning about loose stones or wet conditions. |
+| Distance matrix | Stored driving distances in kilometres and travel times for ordered pairs of attractions. |
 
-## 12. Csillagtúra-adatlap
+## 12. Tour details
 
 <a name="fr-tour-002"></a>
-### FR-TOUR-002 - Csillagtúra tartalma és publikus adatlapja
 
-Prioritás: P0
+### FR-TOUR-002 — Public tour page
 
-Minden csillagtúra tartalmazza a nevét, slugját, rövid és részletes leírását, fő képét, további képeit, címkéit, saját térképi színét és aktív állapotát. A teljes autós távolság és vezetési idő a tárolt útvonalszakaszokból számolódik, nem kézzel szerkesztett érték.
+**Priority:** P0
 
-#### Elfogadási feltételek
+Each tour has a name, slug, short and full descriptions, cover image, additional images, tags, map colour and active status. Calculate total driving distance and time from stored route segments. Recalculate both when stops or segments change.
 
-- Az aktív túra megjelenik a publikus térképen és listában, az inaktív nem.
-- A túra közvetlen URL-ről megnyitható.
-- A túra képei mobilon is rendezett módon jelennek meg.
-- A túra összes km- és vezetési ideje automatikusan frissül az állomások vagy szakaszok változásakor.
-- A hitelesített adminisztrátor módosíthatja a túra adatait.
+Show active tours on the public map and list. Hide inactive tours. Each tour has a direct URL and an image layout suitable for mobile. Authenticated administrators can edit tour details.
 
-## 13. Látnivalók
+## 13. Attractions
 
 <a name="fr-tour-003"></a>
-### FR-TOUR-003 - Látnivaló-katalógus
 
-Prioritás: P0
+### FR-TOUR-003 — Attraction catalogue
 
-A látnivaló önálló turisztikai tartalom, ezért több túrához is hozzárendelhető. Minden aktív látnivalóhoz tartozik név, slug, kategória, kategóriához kötött saját térképi ikon, koordináta, thumbnail, rövid 1-2 mondatos leírás, részletes leírás, képek, belépő- és gyakorlati információk, valamint aktív állapot.
+**Priority:** P0
 
-A belépő szabadon szerkeszthető, sablonos rich-text mező. Nem készül külön szezon-, korcsoport- vagy képletalapú ármodell. A sablon a megjelenés egységességét segíti, de a szöveg tartalmát nem korlátozza.
+An attraction can belong to several tours. Each active attraction has a name, slug, category, category-specific map icon, coordinates, thumbnail, one- or two-sentence introduction, full description, images, admission information, practical advice and active status.
 
-#### Elfogadási feltételek
+Admission information is an editable rich-text field. A template gives entries a consistent appearance while allowing any wording. There is no separate seasonal, age-based or formula-based admission price model.
 
-- Minden aktív látnivaló saját, kategória szerinti ikonnal jelenik meg a térképen.
-- A térképi rövid nézet thumbnail-t és rövid leírást mutat.
-- A részletes nézet megjeleníti a rich-text tartalmat, a képeket, a belépő- és gyakorlati információkat.
-- Egy látnivalónál látszik, mely aktív csillagtúrák érintik.
-- Az adminisztrátor létrehozhat, szerkeszthet, aktiválhat és inaktiválhat látnivalót.
+- Show each active attraction with its category icon. The map preview shows its thumbnail and short description.
+- The detail view shows formatted content, images, admission information, practical advice and the active tours that visit the attraction.
+- Staff can create, edit, activate and deactivate attractions.
 
-## 14. Térkép és kattintási viselkedés
+## 14. Map interactions
 
 <a name="fr-tour-004"></a>
-### FR-TOUR-004 - Térképi megjelenítés és részletnézetek
 
-Prioritás: P0
+### FR-TOUR-004 — Map and detail views
 
-A térkép egyszerre mutatja az aktív látnivalókat és az aktív csillagtúrák saját színű útvonalait.
+**Priority:** P0
 
-#### Kötelező kattintási szabály
+Display active attractions alongside active tour routes, each in its own colour.
 
-- **Látnivaló ikonra vagy markerre kattintva** az adott látnivaló részlete nyílik meg: thumbnail, rövid leírás, kategória, belépő- és gyakorlati információk, kapcsolódó túrák.
-- **Csillagtúra útvonalára kattintva** maga a csillagtúra részlete nyílik meg: név, képek, leírás, állomások, teljes km/idő és útszakasz-megjegyzések.
-- Egy kiválasztott túra vonalán levő marker továbbra is a látnivalót nyitja meg, nem a túrát.
+| Visitor action | Detail view |
+| --- | --- |
+| Select an attraction marker, including one on the selected route | Open the attraction with its thumbnail, introduction, category, admission details, practical advice and related tours. |
+| Select the route line | Open the tour with its name, images, description, stops, total distance, driving time and road notes. |
 
-#### Elfogadási feltételek
+Provide a clear way back to the map from either view. The adjacent list and the map use the same active records. The map, panels and detail pages must work on mobile.
 
-- A marker és az útvonal kattintása nem keveri össze a két tartalomtípust.
-- A kiválasztott tartalomnál egyértelmű visszalépés van a térképhez.
-- A térkép melletti lista és a térkép ugyanazokat az aktív adatokat használja.
-- A térkép, a panelek és a részletoldalak mobilon használhatók.
-
-## 15. Autós távolságmátrix és útvonalszakaszok
+## 15. Driving distance matrix and route segments
 
 <a name="fr-tour-005"></a>
-### FR-TOUR-005 - Tárolt autós távolság- és menetidőadatok
 
-Prioritás: P0
+### FR-TOUR-005 — Stored driving distances and times
 
-A távolságmátrix **adatbázisban tárolt** adat. Egy új látnivaló létrehozásakor, illetve koordinátájának módosításakor a rendszer lekéri a többi aktív látnivalóhoz tartozó autós távolságot és menetidőt, majd az eredményt perzisztensen eltárolja.
+**Priority:** P0
 
-Az irányított értékek külön tárolódnak: `A -> B` és `B -> A` eltérhet. A tárolt eredményhez számítási idő, forrás és hibaállapot is tartozik. A publikus oldal nem hív külső útvonal- vagy távolságszolgáltatást.
+When staff create an attraction or change its coordinates, retrieve driving distances and times between it and the other active attractions. Recalculate only affected pairs. Store values by direction because A → B and B → A may differ. Persist the calculation time, source and error status alongside the results.
 
-Egy túra összeállításakor az admin nem ad meg kézzel km-t vagy vezetési időt: ezeket a rendszer a tárolt mátrixból és az egymást követő szakaszokból tölti ki.
-
-#### Elfogadási feltételek
-
-- Koordináta létrehozása vagy módosítása csak az érintett látnivalópárok számítását indítja el.
-- A km és a menetidő adatbázisban marad meg újratöltés után is.
-- A mátrix hiánya vagy számítási hibája látható az adminisztrátornak.
-- Hiányos vagy hibás szakaszadatú túra nem publikálható.
-- A publikus térkép és túraoldal a tárolt adatot használja.
+When staff assemble a tour, fill in distances and times from the stored matrix and consecutive segments. Staff do not enter these figures manually. The values survive reloads. Show missing or failed calculations to administrators and prevent publication if segment data is missing or invalid. Public maps and tour pages use stored results without calling an external routing or distance service.
 
 <a name="fr-tour-008"></a>
-### FR-TOUR-008 - Túraállomások, kitérők és tényleges útvonalgeometria
 
-Prioritás: P0
+### FR-TOUR-008 — Ordered stops, detours and road geometry
 
-Az adminisztrátor látnivalókat választhat ki, sorrendbe rendezhet és opcionális kitérőként jelölhet egy csillagtúrán belül. Két egymást követő fő állomás között tényleges közúti geometria tárolódik, ezért a térképen nem légvonal jelenik meg.
+**Priority:** P0
 
-Az ajánlott kitérőhöz a rendszer a tárolt mátrixból számít többlet km- és vezetési időt. A vendégoldali, saját útvonal összeállítása későbbi fejlesztés.
+Staff can select attractions, reorder the main stops and mark optional detours. Compute tour totals from the sequence of main stops. Store the actual road geometry between consecutive main stops and draw it on the map. Show suggested detours separately with their additional distance and driving time calculated from the matrix. Visitor-built itineraries are planned for a later release.
 
-#### Elfogadási feltételek
-
-- A fő állomások sorrendje adminból módosítható.
-- A teljes km és idő a fő állomások sorrendjéből számolódik.
-- A térképi vonal a tárolt, tényleges közúti szakaszokat használja.
-- Az ajánlott kitérő elkülönül a kötelező állomástól, és számolt többlet adatot mutat.
-
-## 16. Útszakasz-megjegyzések
+## 16. Road notes
 
 <a name="fr-tour-006"></a>
-### FR-TOUR-006 - Vezetési figyelmeztetések egy konkrét szakaszhoz
 
-Prioritás: P0
+### FR-TOUR-006 — Driving advice for a specific segment
 
-Az adminisztrátor egy csillagtúra konkrét útvonalszakaszához megjegyzést adhat. A megjegyzés címet, rich-text szöveget és súlyosságot tartalmaz: információ, figyelem vagy fokozott figyelem.
+**Priority:** P0
 
-Példák: „Köves út”, „Keskeny szerpentin”, „Esőben fokozott óvatosság”. A látnivaló helyszíni tanácsa nem ide kerül, hanem a látnivaló gyakorlati információi közé.
+Staff can create, edit and delete a note on an identified tour segment. Each note has a title, rich text and a severity level (information, caution or extra caution). Examples include a rocky road, a narrow winding road or a warning to take extra care in rain. Advice about the destination itself belongs in the attraction’s practical information.
 
-#### Elfogadási feltételek
+Display the note against the relevant segment on the map and tour detail page. Distinguish severity levels with both text and visual cues.
 
-- A megjegyzés mindig egy egyértelműen azonosított túra-útszakaszhoz tartozik.
-- A térképen és a túra részletén az érintett szakasznál jelenik meg.
-- A súlyosság vizuálisan és szövegesen is megkülönböztethető.
-- Az adminisztrátor létrehozhat, módosíthat és törölhet megjegyzést.
-
-## 17. Szerkeszthető, egységes tartalom
+## 17. Editorial content
 
 <a name="fr-tour-007"></a>
-### FR-TOUR-007 - Rich-text turisztikai tartalomszerkesztés
 
-Prioritás: P0
+### FR-TOUR-007 — Rich-text editing
 
-Az adminisztrátor rich-text szerkesztőben kezeli a szerkesztői tartalmakat: túraleírás, látnivaló részletes leírása, belépő, gyakorlati információ és útszakasz-megjegyzés. A szerkesztő támogatja a bekezdést, címet, alcímet, félkövért, felsorolást és linket.
+**Priority:** P0
 
-A szerkesztő és a publikus megjelenítés egységes dizájnt használ. A nyers HTML, CSS és JavaScript bevitel vagy futtatás nem engedélyezett. A tartalom nyelvenként kezelhető a platform HU/RO/EN és magyar fallback szabálya szerint.
+Staff can edit tour descriptions, full attraction descriptions, admission details, practical advice and road notes. Support paragraphs, headings, subheadings, bold text, lists and links. Apply consistent styling in the editor and across public views.
 
-#### Elfogadási feltételek
+Disallow raw HTML, CSS and JavaScript input or execution. Public rendering must never execute pasted code. Manage editorial content separately for Hungarian, Romanian and English. Hungarian is required and supplies the fallback for missing Romanian or English translations. System interface labels and validation messages are outside the editor’s scope.
 
-- A támogatott formázások egyforma módon jelennek meg minden turisztikai nézetben.
-- A publikus renderelés nem futtat beillesztett kódot.
-- A magyar tartalom kötelező; a hiányzó román/angol tartalom magyarra esik vissza.
-- A rendszer-UI szövegek és validációs üzenetek nem válnak szabadon szerkeszthetővé.
-
-## 18. Kedvenc túrák böngészőoldali tárolással
+## 18. Favourites in the browser
 
 <a name="fr-fav-001"></a>
-### FR-FAV-001 - Kedvenc jelölése és tárolása
 
-Prioritás: P0
+### FR-FAV-001 — Save a favourite
 
-A látogató fiók és bejelentkezés nélkül jelölhet meg csillagtúrát kedvencként. A kedvencek kizárólag a böngésző `localStorage` tárhelyén, a `favoriteStarTours` kulcs alatt tárolódnak. Egy bejegyzés csak a túraazonosítót és a hozzáadás időpontját tartalmazza.
+**Priority:** P0
 
-#### Elfogadási feltételek
+Visitors can toggle a favourite with one click on either the tour card or the detail page, without signing in. Store favourites only in browser `localStorage` under `favoriteStarTours`. Each entry contains only the tour ID and the time it was added.
 
-- A túrakártyán és a túra részletén egy kattintással kapcsolható a kedvenc állapot.
-- A kedvenc állapot oldalfrissítés és a böngésző újraindítása után is megmarad.
-- Ugyanaz a túra nem tárolható kétszer.
-- Hibás vagy sérült tárolt JSON esetén az alkalmazás üres listával, hiba nélkül indul.
-- A kedvencek nem kerülnek adatbázisba, nem szinkronizálódnak más eszközre, és nem tartalmaznak személyes adatot.
+Favourites must survive reloads and browser restarts. Prevent duplicates. If the stored JSON is invalid or corrupt, start with an empty list without raising an error. Favourites contain no personal data and are neither stored in the database nor synced across devices.
 
 <a name="fr-fav-002"></a>
-### FR-FAV-002 - Kedvencek oldala és eltávolítás
 
-Prioritás: P0
+### FR-FAV-002 — View and remove favourites
 
-Külön kedvencek oldal listázza a böngészőben tárolt túraazonosítókhoz tartozó jelenleg aktív túrákat. Innen és a túraoldalról is eltávolítható egy kedvenc.
+**Priority:** P0
 
-#### Elfogadási feltételek
-
-- Az üres lista egyértelmű tájékoztatást ad.
-- A kedvencek oldalról megnyitható a túra.
-- Az eltávolítás azonnal frissíti a felületet és a `localStorage`-t.
-- Nem létező vagy inaktív túraazonosító nem okoz hibát, a hibás bejegyzés eltávolítható.
+A dedicated page lists the currently active tours matching the stored IDs. Visitors can open a tour there and remove it from either the favourites page or the tour page. Removal immediately updates the interface and `localStorage`. Provide a clear empty state. Missing or inactive IDs must not cause errors, and stale entries can be removed.
 
 <a name="fr-fav-003"></a>
-### FR-FAV-003 - Teljes kedvenclista törlése
 
-Prioritás: P1
+### FR-FAV-003 — Clear all favourites
 
-A látogató egy megerősített művelettel törölheti valamennyi kedvencét. A művelet kizárólag a `favoriteStarTours` kulcsot érinti.
+**Priority:** P1
 
-## 19. Kifejezetten későbbi fejlesztés
+After confirmation, visitors can clear all favourites in one action. Clear only the `favoriteStarTours` key.
 
-- gyalogos túrák és gyalogos útvonalprofilok;
-- GPX-import;
-- vendégoldali saját útvonal összeállító;
-- valós idejű, látogatói kérésenkénti távolság- vagy útvonal-API hívás;
-- kedvencek szerveroldali mentése vagy eszközök közötti szinkronja;
-- alternatív programpontok automatikus teljes útvonal-újratervezése.
+## 19. Later work
+
+- Walking tours and walking route profiles
+- GPX import
+- Visitor-built itineraries
+- Live distance or routing API calls per visitor request
+- Server-side favourites or cross-device sync
+- Automatic recalculation of the full route for alternative stops
