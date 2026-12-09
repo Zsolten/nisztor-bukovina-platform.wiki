@@ -1,254 +1,147 @@
-# Foglalás, fizetés és értesítések
+# Booking, payment and notifications
 
-## 7. Foglalási követelmények
+## 7. Booking requests
 
 <a name="fr-book-001"></a>
-### FR-BOOK-001 – Panzió kiválasztása
 
-Prioritás: P0
+### FR-BOOK-001 — Select a guesthouse
 
-A foglalási kérelemben kötelező kiválasztani a két panzió egyikét.
+**Priority:** P0
 
-#### Elfogadási feltételek
-
-- Foglalás nem küldhető el panzió nélkül.
-- A kiválasztott panzió azonosítója bekerül a foglalási kérelembe.
-- A megjelenített árak a kiválasztott panzióhoz tartoznak.
-- A kiválasztott panzióhoz tartozó szobatípusok jelennek meg.
+Visitors must choose one of the two guesthouses before submitting a request. Store its identifier in the request and display its prices and room types.
 
 <a name="fr-book-002"></a>
-### FR-BOOK-002 – Foglalási időszak
 
-Prioritás: P0
+### FR-BOOK-002 — Dates of stay
 
-A látogató érkezési és távozási dátumot ad meg.
+**Priority:** P0
 
-#### Elfogadási feltételek
-
-- Múltbeli dátum nem választható.
-- A távozási dátum későbbi az érkezésnél.
-- A rendszer automatikusan kiszámítja az éjszakák számát.
-- Hibás dátumtartomány esetén nem jelenik meg végleges kalkuláció.
-- A backend ismételten validálja a dátumokat.
+Require arrival and departure dates. Reject dates in the past and departures on or before arrival. Calculate the number of nights automatically. Withhold the final estimate for invalid dates and validate the dates again on the backend.
 
 <a name="fr-book-003"></a>
-### FR-BOOK-003 – Foglalási kapcsolattartási adatok
 
-Prioritás: P0
+### FR-BOOK-003 — Contact details
 
-A foglalási kérelemnek az alábbi kapcsolattartási adatokat kell tartalmaznia. Az e-mail-cím a visszaigazolás és a biztonságos kezelési link elküldésére szolgál:
+**Priority:** P0
 
-| Mező | Kötelező |
+| Field | Required |
 | --- | --- |
-| Kapcsolattartó neve | Igen |
-| E-mail-cím | Igen |
-| Telefonszám | Igen |
-| Preferált nyelv | Igen |
-| Megjegyzés | Nem |
+| Contact name | Yes |
+| Email address | Yes |
+| Phone number | Yes |
+| Preferred language | Yes |
+| Note | No |
 
-#### Elfogadási feltételek
-
-- Az e-mail-cím formátuma validált.
-- A telefonszám formátuma validált.
-- A név és megjegyzés maximális hossza korlátozott.
-- A megjegyzés biztonságosan jelenik meg az adminfelületen.
-- A backend minden mezőt szerveroldalon is validál.
+Use the email address to send the acknowledgement and secure management link. Validate email and phone formats, limit name and note lengths, and display notes safely in the admin area. The backend validates every field.
 
 <a name="fr-book-004"></a>
-### FR-BOOK-004 – Foglalási kérelem, nem azonnali foglalás
 
-Prioritás: P0
+### FR-BOOK-004 — Request submission and acknowledgement
 
-A weboldalon beküldött adat foglalási kérelemnek minősül, nem automatikusan visszaigazolt foglalásnak.
+**Priority:** P0
 
-#### Elfogadási feltételek
-
-- A foglalási oldalon egyértelmű tájékoztatás jelenik meg arról, hogy a beküldés foglalási kérés, nem végleges foglalás.
-- A sikeresen elmentett kérés azonnal RECEIVED állapotot és egyedi foglalási hivatkozási számot kap.
-- A látogató e-mailes visszaigazolást kap a kérés adataival és a kezelési linkkel; az e-mail sikertelensége nem vonja vissza a már elmentett kérést.
-- A kapacitás és a konkrét szobakiosztás utólagos ellenőrzést igényel; a véglegesítéshez adminisztrátori visszaigazolás szükséges.
+Explain on the booking page that the guesthouse must check capacity, allocate rooms and confirm the stay. A successfully saved request immediately receives the status `RECEIVED` and a unique booking reference. Email the guest the request details and management link. A delivery failure must leave the saved request intact.
 
 <a name="fr-book-005"></a>
-### FR-BOOK-005 – Foglalási állapotok
 
-Prioritás: P0
+### FR-BOOK-005 — Request status
 
-A foglalási kérelem a következő állapotokat használja. Az e-mail kézbesítésének állapota nem része a foglalási állapotfolyamatnak:
+**Priority:** P0
 
-| Állapot | Jelentés |
+| Status | Meaning |
 | --- | --- |
-| RECEIVED | Sikeresen beérkezett foglalási kérés |
-| UNDER_REVIEW | Adminisztrátori ellenőrzés alatt |
-| CONFIRMED | Elfogadott |
-| REJECTED | Elutasított |
-| CANCELLED | Törölt |
+| `RECEIVED` | Request successfully received |
+| `UNDER_REVIEW` | Staff are reviewing the request |
+| `CONFIRMED` | Accepted |
+| `REJECTED` | Declined |
+| `CANCELLED` | Cancelled |
 
-#### Elfogadási feltételek
-
-- Új foglalási kérés kezdeti állapota RECEIVED.
-- Az e-mailes visszaigazolás sikertelensége nem akadályozza a foglalási kérés létrejöttét.
-- Az adminisztrátor módosíthatja az ellenőrzési és döntési állapotokat; a vendég a kezelési linken keresztül lemondhatja saját kérését.
-- Minden állapotváltozás időpontja és kezdeményezője naplózható.
-- Érvénytelen állapotátmenet nem hajtható végre.
+New requests start as `RECEIVED` regardless of acknowledgement email delivery. Track email delivery separately. Staff can update review and decision statuses. Guests can cancel eligible requests through their management link. Each transition must support logging its time and initiator. Reject invalid transitions.
 
 <a name="fr-book-006"></a>
-### FR-BOOK-006 – Csoportos foglalás
 
-Prioritás: P0
+### FR-BOOK-006 — Group bookings
 
-A normál online foglalási folyamat legfeljebb 30 fős foglalásokhoz használható.
+**Priority:** P0
 
-A 30 főbe minden életkori kategória beleszámít.
-
-#### Elfogadási feltételek
-
-- 30 fő esetén a foglalási folyamat folytatható.
-- 31 vagy több fő esetén a foglalás nem küldhető el.
-- A rendszer megjeleníti a telefonos kapcsolatfelvételi lehetőséget.
-- A látogató egyértelmű csoportos foglalási tájékoztatást kap.
-- A backend is visszautasítja a 31 vagy több főre küldött normál foglalást.
+Count all age groups toward the online limit of 30 guests. Allow requests for exactly 30. For 31 or more, block normal online submission in both the frontend and backend. Show clear group booking guidance and a phone contact.
 
 <a name="fr-book-007"></a>
-### FR-BOOK-007 – Vendégoldali kezelési link
 
-Prioritás: P0
+### FR-BOOK-007 — Guest management link
 
-A vendég regisztráció és bejelentkezés nélkül, a visszaigazoló e-mailben kapott biztonságos kezelési linken keresztül megtekintheti és kezelheti saját foglalási kérését.
+**Priority:** P0
 
-#### Elfogadási feltételek
-
-- A visszaigazoló e-mail tartalmazza a foglalási hivatkozási számot és a kezelési linket.
-- A link véletlenszerű, nem kitalálható tokent tartalmaz.
-- A token kizárólag egy foglalási kéréshez biztosít hozzáférést.
-- A token nyers értéke nem kerül az adatbázisba vagy az alkalmazáslogba.
-- Érvénytelen vagy lejárt tokennel a foglalási adatok nem érhetők el.
-- A kezelési oldalon kizárólag az adott foglalási kérés adatai jelennek meg.
+Guests can view and manage their own request without an account. Include the booking reference and a secure link in the acknowledgement email. Use a random, unguessable token scoped to one request. Never store its raw value in the database or application logs. Invalid or expired tokens cannot access booking data. The page displays only the associated request.
 
 <a name="fr-book-008"></a>
-### FR-BOOK-008 – Foglalási kérés módosítása
 
-Prioritás: P0
+### FR-BOOK-008 — Amend a request
 
-A vendég a kezelési linken keresztül módosíthatja a még el nem fogadott foglalási kérését.
+**Priority:** P0
 
-#### Elfogadási feltételek
-
-- Csak RECEIVED vagy UNDER_REVIEW állapotú kérés módosítható.
-- A módosított dátumok, vendéglétszám, panzió, szobatípus és kapcsolattartási adatok ismételten validálásra kerülnek.
-- A 30 fős korlátozás módosításkor is érvényes.
-- Az árkalkuláció a módosított adatok alapján újraszámolódik.
-- A módosított kérés állapota RECEIVED lesz.
-- A módosítás időpontja naplózásra kerül, és a vendég valamint az adminisztrátor értesítő e-mailt kap.
-- CONFIRMED, REJECTED vagy CANCELLED állapotú kérés közvetlenül nem módosítható.
+Guests can edit requests in `RECEIVED` or `UNDER_REVIEW` through the management link. Revalidate dates, party size, guesthouse, room type and contact details. Enforce the 30-person limit and recalculate the price. Return the amended request to `RECEIVED`, record the amendment time and notify both guest and administrator by email. Direct editing is unavailable for `CONFIRMED`, `REJECTED` or `CANCELLED` requests.
 
 <a name="fr-book-009"></a>
-### FR-BOOK-009 – Foglalási kérés lemondása
 
-Prioritás: P0
+### FR-BOOK-009 — Cancel a request
 
-A vendég a kezelési linken keresztül lemondhatja saját foglalási kérését.
+**Priority:** P0
 
-#### Elfogadási feltételek
+Ask the guest to confirm cancellation through the management link. Allow cancellation for `RECEIVED` and `UNDER_REVIEW`. For `CONFIRMED` requests, display the selected guesthouse’s direct contact details instead. On cancellation, set the status to `CANCELLED`, log the time and initiator and email the guest and administrator. Cancelled requests cannot be edited. Repeated cancellation attempts cause no further transition.
 
-- Lemondás előtt a rendszer külön megerősítést kér.
-- RECEIVED vagy UNDER_REVIEW állapotú kérés mondható le a kezelési linken.
-- CONFIRMED állapotú kérésnél a kezelési oldal nem kínál önkiszolgáló lemondást, hanem megjeleníti a kiválasztott panzió közvetlen kapcsolattartási adatait.
-- Sikeres lemondás után az állapot CANCELLED.
-- A lemondás időpontja és kezdeményezője naplózásra kerül.
-- A vendég és az adminisztrátor értesítő e-mailt kap.
-- Lemondott kérés később nem módosítható.
-- Az ismételt lemondási kérés nem hoz létre új állapotváltozást.
-
-## 8. Fizetési követelmények
+## 8. Payment
 
 <a name="fr-pay-001"></a>
-### FR-PAY-001 – Helyszíni fizetés
 
-Prioritás: P0
+### FR-PAY-001 — Pay at the guesthouse
 
-Az MVP-ben minden fizetés a helyszínen történik.
+**Priority:** P0
 
-Az elfogadott fizetési módok:
-
-- készpénz;
-- bankkártya.
-
-#### Elfogadási feltételek
-
-- A foglalási oldalon nincs online fizetési lehetőség.
-- A látogató elore latja a weboldalon, hogy a fizetés a helyszínen történik.
-- Az árösszesítő nem kér bankkártyaadatokat.
-- A rendszer nem tárol fizetési kártyaadatokat.
+All MVP payments take place at the property, by cash or bank card. Explain this before submission. The booking page offers no online payment, the price summary asks for no card details and the system stores no card data.
 
 <a name="fr-pay-002"></a>
-### FR-PAY-002 – Jövőbeli online fizetés támogatása
 
-Prioritás: P2
+### FR-PAY-002 — Future online payments
 
-A rendszer architektúráját úgy kell kialakítani, hogy később online fizetés hozzáadható legyen.
+**Priority:** P2
 
-A jövőbeli bővítés tartalmazhat:
+The architecture must allow for a future payment integration. It may support deposits, full payment, payment status, transaction identifiers and refunds. The MVP requires neither a payment interface nor a payment provider integration.
 
-- előlegfizetést;
-- teljes összegű fizetést;
-- fizetési státuszt;
-- tranzakcióazonosítót;
-- visszatérítést.
-
-Ez a követelmény az MVP-ben nem igényel felhasználói felületet vagy fizetési szolgáltató integrációt.
-
-## 14. E-mail-értesítési követelmények
+## 14. Email notifications
 
 <a name="fr-email-001"></a>
-### FR-EMAIL-001 – Foglalási kérés visszaigazolása és kezelési link
 
-Prioritás: P0
+### FR-EMAIL-001 — Guest acknowledgement and management link
 
-A foglalási kérelem sikeres mentése után a rendszer a vendég preferált nyelvén visszaigazoló e-mailt küld a látogatónak. Az e-mail értesítés, nem e-mail-cím-ellenőrzés. A levél elkülönített, hitelesített rendszerfeladóról érkezik; a vendég válaszai a kiválasztott panzió nyilvános kapcsolati címére kerülnek.
+**Priority:** P0
 
-#### Elfogadási feltételek
+After saving the request as `RECEIVED`, send an acknowledgement in the guest’s preferred language. It acknowledges receipt and does not verify the guest’s email address. Explain that the stay still awaits confirmation. Include the reference, request summary and secure link for amendments and cancellation.
 
-- A foglalási kérés kezdeti állapota RECEIVED.
-- Az e-mail egyértelműen jelzi, hogy a kérés még nem visszaigazolt foglalás.
-- Az e-mail tartalmazza a foglalási hivatkozási számot és a foglalási kérés összefoglalóját.
-- Az e-mail biztonságos kezelési linket tartalmaz a módosításhoz és lemondáshoz.
-- A levél feladója nem a panzió napi használatú kapcsolati postafiókja, hanem konfigurált tranzakciós rendszerfeladó.
-- A `Reply-To` cím a kiválasztott panzió nyilvános kapcsolati e-mail-címe.
-- Lejárt vagy visszavont kezelési token nem használható.
-- A kézbesítési hiba nem törli és nem módosítja a foglalási kérés üzleti állapotát.
-- A token teljes értéke nem kerül alkalmazáslogba.
+Use a dedicated authenticated transactional sender and set `Reply-To` to the guesthouse’s public contact address. Expired or revoked tokens must be unusable. Never log the full token. A delivery failure must neither delete the request nor change its booking status.
 
 <a name="fr-email-002"></a>
-### FR-EMAIL-002 – Panziónkénti adminértesítés és e-mailes kezelési belépési pont
 
-Prioritás: P0
+### FR-EMAIL-002 — Guesthouse notifications and staff actions
 
-Minden sikeresen beérkezett foglalási kérésről a kiválasztott panzióhoz beállított értesítési címzettek kapnak e-mailt. Az értesítő e-mail az adminisztráció e-mailes belépési pontja: a kezelő ebből megnyithatja a megfelelő foglalást és elindíthatja a szükséges műveletet a védett adminfelületen.
+**Priority:** P0
 
-#### Elfogadási feltételek
+Each new `RECEIVED` request triggers an email to the selected guesthouse’s configured recipients. Each property can have one or more internal addresses, independently of its public contact address. An internal address may be shared by both properties.
 
-- A RECEIVED állapotú kérés adminértesítést generál.
-- Minden panzióhoz külön egy vagy több foglalási értesítési e-mail-cím állítható be.
-- Ugyanaz az értesítési e-mail-cím mindkét panziónál megadható; a rendszer erre nem alkalmaz egyediségi korlátozást.
-- A foglalási értesítési e-mail-cím elkülönül a panzió nyilvánosan megjelenő kapcsolati e-mail-címétől.
-- Az értesítés tartalmazza a foglalási hivatkozási számot, a panzió nevét, a tartózkodás időszakát, a vendégek számát és az admin részletező oldalának hivatkozását.
-- Az értesítésből indítható elfogadás, elutasítás, módosítási ajánlat és vendégüzenet írása, de egyetlen e-mailes hivatkozás sem módosíthat foglalási állapotot HTTP GET kérésre.
-- A hivatkozások védett adminfelületre vezetnek. Bejelentkezés után az adminisztrátor a megfelelő foglaláshoz és a megkezdett művelethez tér vissza.
-- Vendégoldali módosítás vagy lemondás esetén az adminisztrátor új értesítést kap.
-- Sikertelen e-mail-küldés nem törli a foglalási kérelmet.
+- Include the booking reference, guesthouse name, stay dates, party size and a link to the admin detail page.
+- Staff can start an acceptance, rejection, proposed amendment or guest message from the email. Links lead to the protected admin area. After sign-in, return staff to the selected booking and action. An HTTP GET must never change booking status.
+- Notify staff again when a guest amends or cancels a request. Failed delivery must leave the request intact.
 
 <a name="fr-email-003"></a>
-### FR-EMAIL-003 – Vendégértesítések és adminisztrátori üzenetek
 
-Prioritás: P1
+### FR-EMAIL-003 — Guest updates and administrator messages
 
-Az adminisztrátor a foglalás adatlapjáról személyes üzenetet küldhet a vendégnek, illetve a rendszer értesíti a vendéget minden, számára releváns adminisztrátori döntésről.
+**Priority:** P1
 
-#### Elfogadási feltételek
+Staff can send a personal message from the booking detail page. Notify guests of decisions relevant to them.
 
-- CONFIRMED vagy REJECTED állapotváltozáskor a vendég a preferált nyelvén értesítést kap.
-- Módosítási ajánlat és szabad szöveges vendégüzenet az adminfelületről indítható, és a foglalási hivatkozási számot tartalmazza.
-- Az elküldött automatikus és adminisztrátori üzenetek, kézbesítési állapotuk, valamint a sikertelen küldési próbálkozások megjelennek a foglalás adminisztrátori előzményeiben.
-- Az adminisztrátori belső megjegyzések sem e-mailben, sem a vendégnek látható előzményekben nem jelennek meg.
-- Az e-mail-küldési hiba nem vonja vissza a már sikeresen rögzített foglalási állapotváltozást vagy adminisztrátori üzenetet.
-- Az MVP-ben a vendég e-mailes válasza a kiválasztott panzió kapcsolati postafiókjába érkezik; a bejövő levelek automatikus feldolgozása vagy admin-előzménybe importálása nem része ennek a követelménynek.
+- Email the guest in their preferred language when a request becomes `CONFIRMED` or `REJECTED`.
+- Include the booking reference in proposed amendments and free-text messages sent from the admin area.
+- Show automated and staff messages, delivery status and failed attempts in the admin booking history. Exclude internal notes from emails and guest-visible history.
+- A delivery failure must preserve a recorded status change or staff message.
+- In the MVP, guest replies go to the selected property’s contact mailbox. Automatic processing or import of replies into the admin history is outside scope.
